@@ -118,23 +118,48 @@ local function refresh(widget, event, touchState)
     })
 
     lib_view.valueView({
-        raster = lib_raster.getPosition(2, 3),
+        raster = lib_raster.getPosition(2, 1),
         label = "RPM",
         value = "2080",
+        row_merge = 2,
+        column_merge = 3,
+        text_color = colors.lightGreen,
+        background_color = colors.darkGreen,
+        text_size = XXLSIZE
+    })
+
+    lib_view.valueView({
+        raster = lib_raster.getPosition(4, 1),
+        label = "ESC VOLTAGE",
+        value = "22.8",
         row_merge = 1,
         column_merge = 2,
         text_color = colors.lightGreen,
-        background_color = colors.darkGreen
+        background_color = colors.darkGreen,
+        text_size = DBLSIZE
+    })
+
+    lib_view.valueView({
+        raster = lib_raster.getPosition(4, 3),
+        label = "ESC CURRENT",
+        value = "186.5",
+        row_merge = 1,
+        column_merge = 2,
+        text_color = colors.lightGreen,
+        background_color = colors.darkGreen,
+        text_size = DBLSIZE
+
     })
 
     lib_view.valueView({
         raster = lib_raster.getPosition(2, 6),
-        label = "ESC TEMP",
-        value = "29°C",
+        label = "ESC °C",
+        value = "29",
         row_merge = 1,
         column_merge = 1,
         text_color = colors.lightGreen,
-        background_color = colors.darkGreen
+        background_color = colors.darkGreen,
+        text_size = MIDSIZE
     })
 
     lib_view.valueView({
@@ -144,7 +169,8 @@ local function refresh(widget, event, touchState)
         row_merge = 1,
         column_merge = 6,
         text_color = colors.lightGreen,
-        background_color = colors.darkGreen
+        background_color = colors.darkGreen,
+        text_size = DBLSIZE
     })
 
 end

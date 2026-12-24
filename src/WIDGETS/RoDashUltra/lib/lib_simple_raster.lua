@@ -32,7 +32,7 @@ function RASTER.createRaster(par)
     settings.columns = par.columns
     settings.rows = par.rows
     settings.column_width = par.screen_width / par.columns
-    settings.column_height = par.screen_height / par.rows
+    settings.row_height = par.screen_height / par.rows
 
     for row = 1, settings.rows do
         startX[row] = {}

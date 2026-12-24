@@ -28,25 +28,37 @@ local function drawRoundedBorder(x, y, w, h, radius, thickness, borderColor, fil
 
 end
 
+local function marginStartValueY(text_size)
+    if text_size == MIDSIZE then
+        return 22
+    elseif text_size == DBLSIZE then
+        return 17
+    elseif text_size == XXLSIZE then
+        return 27
+    else
+        return 1
+    end
+end
+
 ---
 --- Draws a filled rectangle with rounded border with label and value text.
 ---
 --- Expected parameters:
 --- {
----   raster,               -- { x, y }
+---   raster,               -- { x, y, column_width, row_height }
 ---   label,
 ---   value,
 ---   row_merge,            -- use 1 for non-merging
 ---   column_merge,         -- use 1 for non-merging
 ---   text_color,           -- text and border color
----   background_color
+---   background_color,
+---   text_size
 --- }
 ---
 function COMPONENTS.valueView(par)
-    local VALUE_SIZE = (par.column_merge == 1) and MIDSIZE or DBLSIZE
     local MARGIN = 2;
-    local column_w = par.column_merge * 80
-    local row_h = par.row_merge * 64
+    local column_w = par.column_merge * par.raster.column_width
+    local row_h = par.row_merge * par.raster.row_height
 
     drawRoundedBorder(
             par.raster.x + MARGIN,
@@ -68,13 +80,13 @@ function COMPONENTS.valueView(par)
 
     -- value
     local center_value_x = column_w / 2;
-    local margin_start_y = (VALUE_SIZE == MIDSIZE) and 22 or 17;
-    local value_center = lcd.sizeText(par.value, VALUE_SIZE + SHADOWED + par.text_color) / 2
+    local margin_start_y = marginStartValueY(par.text_size)
+    local value_center = lcd.sizeText(par.value, par.text_size + SHADOWED + par.text_color) / 2
     lcd.drawText(
             par.raster.x + center_value_x - value_center,
             par.raster.y + margin_start_y,
             par.value,
-            VALUE_SIZE + SHADOWED + par.text_color)
+            par.text_size + SHADOWED + par.text_color)
 
 end
 
@@ -83,7 +95,7 @@ end
 ---
 --- Expected parameters:
 --- {
----   raster,               -- { x, y }
+---   raster,               -- { x, y, column_width, row_height }
 ---   value,
 ---   column_merge,         -- use 1 for non-merging
 ---   text_color,           -- text and border color
@@ -92,8 +104,8 @@ end
 ---
 function COMPONENTS.headerView(par)
     local MARGIN = 2;
-    local column_w = par.column_merge * 80
-    local row_h = 64 * 0.7
+    local column_w = par.column_merge * par.raster.column_width
+    local row_h = par.raster.row_height * 0.7
 
     drawRoundedBorder(
             par.raster.x + MARGIN,
