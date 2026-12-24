@@ -33,7 +33,8 @@ local function getBarColor(percentage)
 end
 
 ---
----
+--- Plays a voice notification when the battery capacity reaches 90, 80, 70, 60, 50, 40, 30, 20, or 10 percent.
+--- When the battery percentage drops below 0, the "Low battery" notification is played 5 times.
 ---
 local function sound(availablePercentage)
     if bar_settings.lowBatteryCall <= 0 then
@@ -85,6 +86,25 @@ function BAR_COMPONENTS.calcAvailableCapacityPercentage(widget)
 end
 
 ---
+--- This function MUST be called in the refresh function of main
+---
+--- Expected parameters in widget argument:
+--- {
+---  tlmCapacity            -- (required)
+---  tlmBatteryPack         -- (required)
+---  tlmAlarmPercentage     -- (required)
+--- }
+---
+function BAR_COMPONENTS.refresh(widget)
+    -- Calculate available percentage
+    local availablePercentage = BAR_COMPONENTS.calcAvailableCapacityPercentage(widget)
+
+    -- If sound call is necessary
+    sound(availablePercentage)
+
+end
+
+---
 --- Draws a fancy capacity bar
 ---
 --- Expected (required) parameters:
@@ -132,12 +152,6 @@ function BAR_COMPONENTS.drawBar(par)
 
     -- Calculate available percentage
     local availablePercentage = BAR_COMPONENTS.calcAvailableCapacityPercentage(widget)
-
-    -- todo refactor sound outside the drawBar function!!
-    -- If sound call is necessary
-    sound(availablePercentage)
-    -- todo end
-
     local barColor = widget.tlmRqly > 0 and getBarColor(availablePercentage) or par.background_color
 
     -- INDICATOR

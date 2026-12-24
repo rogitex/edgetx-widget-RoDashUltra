@@ -105,6 +105,29 @@ end
 ---
 ---
 ---
+local function resetAfterReconnect(widget)
+    if widget.tlmRqly > 0 and widget.tlmRqlyLast == 0 then
+        widget.maxHeadspeed = 0
+        widget.maxEscVoltage = 0
+        widget.maxEscCurrent = 0
+        widget.maxPower = 0
+
+        --widget.maxValueWindowEnabled = 0
+
+        fly_screen.reset()
+    end
+
+    --if widget.tlmRqly == 0 and widget.tlmRqlyLast ~= 0 then
+    --    widget.maxValueWindowEnabled = 1
+    --end
+
+    -- store latest value
+    widget.tlmRqlyLast = widget.tlmRqly
+end
+
+---
+---
+---
 local function init(widget)
 
     -- init telemetry ID's
@@ -123,6 +146,15 @@ local function init(widget)
     widget.tlmPidId = lib_util.getFieldId(widget.options.TlmPid)
     widget.tlmRteId = lib_util.getFieldId(widget.options.TlmRte)
 
+end
+
+---
+---
+---
+local function refreshAll(widget)
+    refreshValues(widget)           -- Telemetry
+    resetAfterReconnect(widget)     -- Reset values if necessary
+    fly_screen.refresh(widget)      -- Component refresh of fly screen
 end
 
 -----------------------------------------------
@@ -221,28 +253,22 @@ local function update(widget, options)
     -- re-init telemetry ID's
     init(widget)
 
-    -- Telemetry
-    refreshValues(widget)
-
+    -- Refresh all, triggers, connection etc...
+    refreshAll(widget)
 end
 
 local function background(widget)
     -- Runs periodically only when widget instance is not visible
 
-    -- Telemetry
-    refreshValues(widget)
-
-    -- Component refresh of fly screen
-    fly_screen.update(widget)
+    -- Refresh all, triggers, connection etc...
+    refreshAll(widget)
     return
 end
 
 local function refresh(widget, event, touchState)
-    -- Telemetry
-    refreshValues(widget)
 
-    -- Component refresh of fly screen
-    fly_screen.update(widget)
+    -- Refresh all, triggers, connection etc...
+    refreshAll(widget)
 
     -- Screen refresh
     fly_screen.draw(widget)

@@ -194,14 +194,14 @@ end
 ---
 ---
 function FLY_SCREEN.reset()
-    -- todo
+    lib_bar.reset()
 end
 
 ---
 ---
 ---
-function FLY_SCREEN.update(widget)
-    -- todo
+function FLY_SCREEN.refresh(widget)
+    lib_bar.refresh(widget)
 end
 
 ---
