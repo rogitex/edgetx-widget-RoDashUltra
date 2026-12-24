@@ -79,16 +79,91 @@ end
 ---
 ---
 local function drawBody(widget)
+
+    -- HEADSPEED
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(2, 1),
         label = "HEADSPEED RPM",
-        value = "2080",
+        value = widget.tlmHeadSpeed,
         row_merge = 2,
         column_merge = 3,
         text_color = colors.light,
         background_color = colors.dark
     })
 
+    -- ESC TEMP
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(2, 4),
+        label = "ESC TEMP",
+        value = string.format("%.0f°C", widget.tlmEscTemp),
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = colors.dark
+    })
+
+    -- ESC VOLTAGE
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(2, 5),
+        label = "ESC VOLTAGE",
+        value = string.format("%.2f V", widget.tlmEscVoltage),
+        row_merge = 1,
+        column_merge = 2,
+        text_color = colors.light,
+        background_color = lib_util.getCellCount(widget.tlmEscVoltage) == 0 and colors.status_red or colors.dark
+    })
+
+    -- BEC TEMP
+    if widget.tlmBecTemp ~= nil then
+        lib_textview.labelValueView({
+            raster = lib_raster.getPosition(3, 4),
+            label = "BEC TEMP",
+            value = string.format("%.0f°C", widget.tlmBecTemp),
+            row_merge = 1,
+            column_merge = 1,
+            text_color = colors.light,
+            background_color = colors.dark
+        })
+    end
+
+    -- BEC VOLTAGE
+    if widget.tlmBecVoltage ~= nil then
+        lib_textview.labelValueView({
+            raster = lib_raster.getPosition(3, 5),
+            label = "BEC VOLTAGE",
+            value = string.format("%.2f V", widget.tlmBecVoltage),
+            row_merge = 1,
+            column_merge = 2,
+            text_color = colors.light,
+            background_color = colors.dark
+        })
+    end
+
+    -- ESC CURRENT
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(4, 1),
+        label = "ESC CURRENT",
+        value = string.format("%.2f A", widget.tlmEscCurrent),
+        row_merge = 1,
+        column_merge = 2,
+        text_color = colors.light,
+        background_color = colors.dark
+    })
+
+    -- BEC CURRENT
+    if widget.tlmBecCurrent ~= nil then
+        lib_textview.labelValueView({
+            raster = lib_raster.getPosition(4, 3),
+            label = "BEC CURR",
+            value = string.format("%.0fA", widget.tlmBecCurrent),
+            row_merge = 1,
+            column_merge = 1,
+            text_color = colors.light,
+            background_color = colors.dark
+        })
+    end
+
+    -- BATTERY BAR
     lib_bar.drawBar({
         raster = lib_raster.getPosition(5, 1),
         widget = widget,
