@@ -1,5 +1,7 @@
 local COMPONENTS = {}
 
+local MARGIN = 2
+
 ---
 --- Draws a filled rectangle with rounded border. Created bij chatGPT
 ---
@@ -29,17 +31,20 @@ local function drawRoundedBorder(x, y, w, h, radius, thickness, borderColor, fil
 end
 
 ---
---- Helper function for calculating the margin from top using a specific text size
+---Expected parameters:
+--- {
+---   raster,               -- { x, y, column_width, row_height }
+---   row_merge,            -- use 1 for non-merging
+---   column_merge          -- use 1 for non-merging
+--- }
 ---
-local function marginStartValueY(text_size)
-    if text_size == MIDSIZE then
-        return 22
-    elseif text_size == DBLSIZE then
-        return 17
-    elseif text_size == XXLSIZE then
-        return 27
+local function calculateTextSize(par)
+    if par.column_merge <= 1 or par.raster.column_width <= 74 or par.raster.row_height <= 60 then
+        return MIDSIZE
+    elseif par.row_merge <= 1 then
+        return DBLSIZE
     else
-        return 1
+        return XXLSIZE
     end
 end
 
@@ -58,8 +63,7 @@ end
 ---   text_size
 --- }
 ---
-function COMPONENTS.valueView(par)
-    local MARGIN = 2;
+function COMPONENTS.labelValueView(par)
     local column_w = par.column_merge * par.raster.column_width
     local row_h = par.row_merge * par.raster.row_height
 
@@ -80,21 +84,26 @@ function COMPONENTS.valueView(par)
             par.raster.y + 5,
             par.label, SMLSIZE + SHADOWED + par.text_color)
 
-
     -- value
-    local center_value_x = column_w / 2;
-    local margin_start_y = marginStartValueY(par.text_size)
-    local value_center = lcd.sizeText(par.value, par.text_size + SHADOWED + par.text_color) / 2
-    lcd.drawText(
-            par.raster.x + center_value_x - value_center,
-            par.raster.y + margin_start_y,
-            par.value,
-            par.text_size + SHADOWED + par.text_color)
+    local text_size = calculateTextSize({
+        raster = par.raster,
+        row_merge = par.row_merge,
+        column_merge = par.column_merge
+    })
 
+    local flags = text_size + SHADOWED + par.text_color
+    local column_center_x = column_w / 2
+    local row_center_y = row_h / 2
+    local text_size_w, text_size_h = lcd.sizeText(par.value, flags)
+    lcd.drawText(
+            par.raster.x + column_center_x - (text_size_w / 2),
+            par.raster.y + row_center_y - (text_size_h / 2) + (MARGIN * 2),
+            par.value,
+            flags)
 end
 
 ---
---- Draws a filled rectangle with rounded border and value text. Style is in header format.
+--- Draws a filled rectangle with rounded border and text. Style is small and bold.
 ---
 --- Expected parameters:
 --- {
@@ -105,8 +114,7 @@ end
 ---   background_color
 --- }
 ---
-function COMPONENTS.headerView(par)
-    local MARGIN = 2;
+function COMPONENTS.smallBoldTextView(par)
     local column_w = par.column_merge * par.raster.column_width
     local row_h = par.raster.row_height * 0.7
 
@@ -122,15 +130,15 @@ function COMPONENTS.headerView(par)
     )
 
     -- value
+    local flags = MIDSIZE + SHADOWED + par.text_color
     local center_value_x = column_w / 2
-    local margin_start_y = MARGIN * 3
-    local value_center = lcd.sizeText(par.value, MIDSIZE + SHADOWED + par.text_color) / 2
+    local row_center_y = row_h / 2
+    local text_size_w, text_size_h = lcd.sizeText(par.value, flags)
     lcd.drawText(
-            par.raster.x + center_value_x - value_center,
-            par.raster.y + margin_start_y,
+            par.raster.x + center_value_x - (text_size_w / 2),
+            par.raster.y + row_center_y - (text_size_h / 2),
             par.value,
-            MIDSIZE + SHADOWED + par.text_color)
-
+            flags)
 end
 
 return COMPONENTS
