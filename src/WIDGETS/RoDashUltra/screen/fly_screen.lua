@@ -154,14 +154,25 @@ local function drawBody(widget)
     if widget.tlmBecCurrent ~= nil then
         lib_textview.labelValueView({
             raster = lib_raster.getPosition(4, 3),
-            label = "BEC CURR",
-            value = string.format("%.0fA", widget.tlmBecCurrent),
+            label = "BEC CURRENT",
+            value = string.format("%.2f A", widget.tlmBecCurrent),
             row_merge = 1,
-            column_merge = 1,
+            column_merge = 2,
             text_color = colors.light,
             background_color = colors.dark
         })
     end
+
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(4, 6),
+        label = "PID / RTE",
+        value = string.format("%d / %d", widget.tlmPid, widget.tlmRte),
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = colors.dark
+    })
+
 
     -- BATTERY BAR
     lib_bar.drawBar({
