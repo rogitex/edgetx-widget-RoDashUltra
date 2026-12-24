@@ -55,6 +55,12 @@ local function create(zone, options)
         zone = zone,
         options = options,
 
+        tlmCapacity = 75,            -- (required)
+        tlmBatteryPack= 5000,         -- (required)
+        tlmAlarmPercentage = 40,     -- (required)
+        tlmRqly = 100,                -- (required)
+        cellCount = 6               -- (required)
+
     }
 
     lib_raster.createRaster({
@@ -166,11 +172,11 @@ local function refresh(widget, event, touchState)
 
     lib_bar.drawBar({
         raster = lib_raster.getPosition(5, 1),
+        widget = widget,
         row_merge = 1,
         column_merge = 6,
         border_color = colors.lightGreen,
-        background_color = colors.mildGreen,
-        text_size = DBLSIZE
+        background_color = colors.mildGreen
     })
 
 end
