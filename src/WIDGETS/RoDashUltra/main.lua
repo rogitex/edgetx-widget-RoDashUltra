@@ -16,6 +16,8 @@ local chunkSimpleRaster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster
 local lib_raster = chunkSimpleRaster()
 local chunkTextViewComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")
 local lib_textview = chunkTextViewComponent()
+local chunkBarComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_bar_component.lua")
+local lib_bar = chunkBarComponent()
 
 --- OPTIONS
 local options = {
@@ -162,14 +164,12 @@ local function refresh(widget, event, touchState)
         text_size = MIDSIZE
     })
 
-    lib_textview.labelValueView({
+    lib_bar.drawBar({
         raster = lib_raster.getPosition(5, 1),
-        label = "BATTERY BAR",
-        value = "#################### 85%",
         row_merge = 1,
         column_merge = 6,
-        text_color = colors.lightGreen,
-        background_color = colors.darkGreen,
+        border_color = colors.lightGreen,
+        background_color = colors.mildGreen,
         text_size = DBLSIZE
     })
 
