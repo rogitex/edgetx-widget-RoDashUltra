@@ -55,7 +55,12 @@ local function create(zone, options)
 
     }
 
-    lib_raster.createRaster(zone.w, zone.h)
+    lib_raster.createRaster({
+        screen_width = zone.w,
+        screen_height = zone.h,
+        columns = 6,
+        rows = 5
+    })
 
     -- Return widget table to EdgeTX
     return widget
