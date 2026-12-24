@@ -28,6 +28,9 @@ local function drawRoundedBorder(x, y, w, h, radius, thickness, borderColor, fil
 
 end
 
+---
+--- Helper function for calculating the margin from top using a specific text size
+---
 local function marginStartValueY(text_size)
     if text_size == MIDSIZE then
         return 22
