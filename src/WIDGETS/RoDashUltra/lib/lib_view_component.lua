@@ -78,5 +78,44 @@ function COMPONENTS.valueView(par)
 
 end
 
+---
+--- Draws a filled rectangle with rounded border and value text. Style is in header format.
+---
+--- Expected parameters:
+--- {
+---   raster,               -- { x, y }
+---   value,
+---   column_merge,         -- use 1 for non-merging
+---   text_color,           -- text and border color
+---   background_color
+--- }
+---
+function COMPONENTS.headerView(par)
+    local MARGIN = 2;
+    local column_w = par.column_merge * 80
+    local row_h = 64 * 0.7
+
+    drawRoundedBorder(
+            par.raster.x + MARGIN,
+            par.raster.y + MARGIN,
+            column_w - MARGIN * 2,
+            row_h - MARGIN * 2,
+            15,
+            3,
+            par.text_color,
+            par.background_color
+    )
+
+    -- value
+    local center_value_x = column_w / 2
+    local margin_start_y = MARGIN * 3
+    local value_center = lcd.sizeText(par.value, MIDSIZE + SHADOWED + par.text_color) / 2
+    lcd.drawText(
+            par.raster.x + center_value_x - value_center,
+            par.raster.y + margin_start_y,
+            par.value,
+            MIDSIZE + SHADOWED + par.text_color)
+
+end
 
 return COMPONENTS

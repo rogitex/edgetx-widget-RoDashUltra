@@ -24,6 +24,7 @@ local options = {
 
 local colors = {
     darkGreen  = lcd.RGB(49, 92, 67),
+    mildGreen  = lcd.RGB(85, 128, 96),
     lightGreen = lcd.RGB(168, 213, 162)
 }
 
@@ -32,16 +33,6 @@ local function drawHLine(x, y, width, thickness, color)
     for i = 0, thickness - 1 do
         lcd.drawLine(x, y + i, x + width, y + i, SOLID, color)
     end
-
-end
-
-local function headerView(par)
-    -- value
-    lcd.drawText(
-            par.raster.x + 2,
-            par.raster.y + 5,
-            par.value,
-            MIDSIZE + SHADOWED + par.text_color)
 
 end
 
@@ -92,22 +83,33 @@ local function refresh(widget, event, touchState)
             colors.darkGreen
     )
     drawHLine(
-            0,45,
-            widget.zone.w, 5,
-            colors.lightGreen
+            0,47,
+            widget.zone.w, 8,
+            colors.mildGreen
     )
 
-
-    headerView({
-        raster = lib_raster.getPosition(1,1),
+    lib_view.headerView({
+        raster = lib_raster.getPosition(1, 1),
+        column_merge = 1,
         value = "00:00",
-        text_color = colors.lightGreen
+        text_color = colors.lightGreen,
+        background_color = colors.mildGreen
     })
 
-    headerView({
-        raster = lib_raster.getPosition(1,6),
+    lib_view.headerView({
+        raster = lib_raster.getPosition(1, 2),
+        column_merge = 4,
+        value = "RS7 ULTRA 12S",
+        text_color = colors.lightGreen,
+        background_color = colors.mildGreen
+    })
+
+    lib_view.headerView({
+        raster = lib_raster.getPosition(1, 6),
+        column_merge = 1,
         value = "7.9V",
-        text_color = colors.lightGreen
+        text_color = colors.lightGreen,
+        background_color = colors.mildGreen
     })
 
     lib_view.valueView({
