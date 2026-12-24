@@ -12,12 +12,8 @@
 local WIDGET_NAME = "RoDashUltra"
 
 --- LIBRARY'S
-local chunkSimpleRaster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")
-local lib_raster = chunkSimpleRaster()
-local chunkTextViewComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")
-local lib_textview = chunkTextViewComponent()
-local chunkBarComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_bar_component.lua")
-local lib_bar = chunkBarComponent()
+local chunkFlyScreen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")
+local fly_screen = chunkFlyScreen()
 
 --- OPTIONS
 local options = {
@@ -25,18 +21,15 @@ local options = {
 }
 
 local colors = {
-    darkGreen  = lcd.RGB(49, 92, 67),
-    mildGreen  = lcd.RGB(85, 128, 96),
-    lightGreen = lcd.RGB(168, 213, 162)
+    dark  = lcd.RGB(49, 92, 67),
+    mild  = lcd.RGB(85, 128, 96),
+    light = lcd.RGB(168, 213, 162),
+    status_green = lcd.RGB(139, 30, 30),
+    status_yellow = lcd.RGB(163, 149, 0),
+    status_orange = lcd.RGB(173, 87, 0),
+    status_red = lcd.RGB(139, 30, 30)
 }
 
-local function drawHLine(x, y, width, thickness, color)
-
-    for i = 0, thickness - 1 do
-        lcd.drawLine(x, y + i, x + width, y + i, SOLID, color)
-    end
-
-end
 
 -----------------------------------------------
 --- RM WIDGET FUNCTIONS
@@ -63,11 +56,13 @@ local function create(zone, options)
 
     }
 
-    lib_raster.createRaster({
+    -- Create one time the fly screen
+    fly_screen.create({
         screen_width = zone.w,
         screen_height = zone.h,
-        columns = 6,
-        rows = 5
+        column_count = 6,
+        row_count = 5,
+        colors = colors
     })
 
     -- Return widget table to EdgeTX
@@ -85,98 +80,14 @@ end
 
 local function background(widget)
     -- Runs periodically only when widget instance is not visible
+    fly_screen.update(widget)
     return
 end
 
 local function refresh(widget, event, touchState)
 
-    lcd.drawFilledRectangle(
-            0, 0,
-            widget.zone.w, widget.zone.h,
-            colors.darkGreen
-    )
-    drawHLine(
-            0,47,
-            widget.zone.w, 8,
-            colors.mildGreen
-    )
-
-    lib_textview.textBoldView({
-        raster = lib_raster.getPosition(1, 1),
-        row_merge = 0.7,
-        column_merge = 1,
-        value = "00:00",
-        text_color = colors.lightGreen,
-        background_color = colors.mildGreen
-    })
-
-    lib_textview.textBoldView({
-        raster = lib_raster.getPosition(1, 2),
-        row_merge = 0.7,
-        column_merge = 4,
-        value = "RS7 ULTRA 12S",
-        text_color = colors.lightGreen,
-        background_color = colors.mildGreen
-    })
-
-    lib_textview.textBoldView({
-        raster = lib_raster.getPosition(1, 6),
-        row_merge = 0.7,
-        column_merge = 1,
-        value = "7.9V",
-        text_color = colors.lightGreen,
-        background_color = colors.mildGreen
-    })
-
-    lib_textview.labelValueView({
-        raster = lib_raster.getPosition(2, 1),
-        label = "RPM",
-        value = "2080",
-        row_merge = 2,
-        column_merge = 2,
-        text_color = colors.lightGreen,
-        background_color = colors.darkGreen
-    })
-
-    lib_textview.labelValueView({
-        raster = lib_raster.getPosition(2, 5),
-        label = "ESC VOLTAGE",
-        value = "22.8",
-        row_merge = 1,
-        column_merge = 2,
-        text_color = colors.lightGreen,
-        background_color = colors.darkGreen
-    })
-
-    lib_textview.labelValueView({
-        raster = lib_raster.getPosition(3, 5),
-        label = "ESC CURRENT",
-        value = "186.5",
-        row_merge = 1,
-        column_merge = 2,
-        text_color = colors.lightGreen,
-        background_color = colors.darkGreen
-
-    })
-
-    lib_textview.labelValueView({
-        raster = lib_raster.getPosition(4, 6),
-        label = "ESC °C",
-        value = "29",
-        row_merge = 1,
-        column_merge = 1,
-        text_color = colors.lightGreen,
-        background_color = colors.darkGreen
-    })
-
-    lib_bar.drawBar({
-        raster = lib_raster.getPosition(5, 1),
-        widget = widget,
-        row_merge = 1,
-        column_merge = 6,
-        border_color = colors.lightGreen,
-        background_color = colors.darkGreen
-    })
+    fly_screen.update(widget)
+    fly_screen.draw(widget)
 
 end
 

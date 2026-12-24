@@ -5,14 +5,14 @@ local UTILS = {}
 ---
 --- Expected parameters:
 --- {
----  x,
----  y,
----  w,
----  h,
----  radius,
----  thickness,
----  borderColor,
----  fillColor
+---     x,
+---     y,
+---     w,
+---     h,
+---     radius,
+---     thickness,
+---     borderColor,
+---     fillColor
 --- }
 ---
 function UTILS.drawRoundedBorder(par)
@@ -38,5 +38,24 @@ function UTILS.drawRoundedBorder(par)
     lcd.drawFilledCircle(par.x + par.w - radius - 1, par.y + par.h - radius - 1, ri, par.fillColor)
 
 end
+
+---
+--- Draws a horizontal line with thickness option
+---
+--- Expected parameters:
+--- {
+---     x,
+---     y,
+---     width,
+---     thickness,
+---     color
+--- }
+---
+function UTILS.drawHorizontalLine(x, y, width, thickness, color)
+    for i = 0, thickness - 1 do
+        lcd.drawLine(x, y + i, x + width, y + i, SOLID, color)
+    end
+end
+
 
 return UTILS

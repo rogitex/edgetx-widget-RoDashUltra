@@ -1,0 +1,156 @@
+local FLY_SCREEN = {}
+
+--- LIBRARY'S
+local chunkSimpleRaster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")
+local lib_raster = chunkSimpleRaster()
+local chunkTextViewComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")
+local lib_textview = chunkTextViewComponent()
+local chunkBarComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_bar_component.lua")
+local lib_bar = chunkBarComponent()
+local chunkUtil = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")
+local lib_util = chunkUtil()
+
+local colors = {}
+
+--------------
+
+---
+--- Draw background
+---
+local function drawBackground(widget)
+    -- Fills the entire background
+    lcd.drawFilledRectangle(
+            0, 0,
+            widget.zone.w, widget.zone.h,
+            colors.dark
+    )
+
+    -- Draws a header line
+    lib_util.drawHorizontalLine(
+            0,47,
+            widget.zone.w, 8,
+            colors.mild
+    )
+end
+
+---
+--- Draw header
+---
+local function drawHeader(widget)
+
+    lib_textview.textBoldView({
+        raster = lib_raster.getPosition(1, 1),
+        row_merge = 0.7,
+        column_merge = 1,
+        value = "00:00",
+        text_color = colors.light,
+        background_color = colors.mild
+    })
+
+    lib_textview.textBoldView({
+        raster = lib_raster.getPosition(1, 2),
+        row_merge = 0.7,
+        column_merge = 4,
+        value = "RS7 ULTRA 12S",
+        text_color = colors.light,
+        background_color = colors.mild
+    })
+
+    lib_textview.textBoldView({
+        raster = lib_raster.getPosition(1, 6),
+        row_merge = 0.7,
+        column_merge = 1,
+        value = "7.9V",
+        text_color = colors.light,
+        background_color = colors.mild
+    })
+
+end
+
+---
+---
+---
+local function drawBody(widget)
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(2, 1),
+        label = "RPM",
+        value = "2080",
+        row_merge = 2,
+        column_merge = 2,
+        text_color = colors.light,
+        background_color = colors.dark
+    })
+
+    lib_bar.drawBar({
+        raster = lib_raster.getPosition(5, 1),
+        widget = widget,
+        row_merge = 1,
+        column_merge = 6,
+        border_color = colors.light,
+        background_color = colors.dark
+    })
+
+end
+
+---
+---
+---
+function FLY_SCREEN.draw(widget)
+    -- Draw backgroud
+    drawBackground(widget)
+
+    -- Draw header components
+    drawHeader(widget)
+
+    -- Draw body components
+    drawBody(widget)
+
+end
+
+---
+---
+---
+function FLY_SCREEN.reset()
+    -- todo
+end
+
+---
+---
+---
+function FLY_SCREEN.update(widget)
+    -- todo
+end
+
+---
+--- This function MUST be called one time in the create function of main!
+---
+--- Expected parameters:
+--- {
+---     screen_width,
+---     screen_height,
+---     column_count,
+---     row_count,
+---     colors  {
+---                 dark,           -- background
+---                 mild,           -- background
+---                 light,          -- border and text
+---                 status_green,   -- status ok
+---                 status_yellow,  -- status warning
+---                 status_orange,  -- status warning
+---                 status_red      -- status error
+---             }
+---
+function FLY_SCREEN.create(par)
+
+    colors = par.colors
+
+    lib_raster.createRaster({
+        screen_width = par.screen_width,
+        screen_height = par.screen_height,
+        columns = par.column_count,
+        rows = par.row_count
+    })
+
+end
+
+return FLY_SCREEN
