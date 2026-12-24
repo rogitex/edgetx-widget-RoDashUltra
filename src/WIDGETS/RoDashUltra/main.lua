@@ -101,24 +101,27 @@ local function refresh(widget, event, touchState)
             colors.mildGreen
     )
 
-    lib_textview.smallBoldTextView({
+    lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 1),
+        row_merge = 0.7,
         column_merge = 1,
         value = "00:00",
         text_color = colors.lightGreen,
         background_color = colors.mildGreen
     })
 
-    lib_textview.smallBoldTextView({
+    lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 2),
+        row_merge = 0.7,
         column_merge = 4,
         value = "RS7 ULTRA 12S",
         text_color = colors.lightGreen,
         background_color = colors.mildGreen
     })
 
-    lib_textview.smallBoldTextView({
+    lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 6),
+        row_merge = 0.7,
         column_merge = 1,
         value = "7.9V",
         text_color = colors.lightGreen,
@@ -130,44 +133,40 @@ local function refresh(widget, event, touchState)
         label = "RPM",
         value = "2080",
         row_merge = 2,
-        column_merge = 3,
+        column_merge = 2,
         text_color = colors.lightGreen,
-        background_color = colors.darkGreen,
-        text_size = XXLSIZE
+        background_color = colors.darkGreen
     })
 
     lib_textview.labelValueView({
-        raster = lib_raster.getPosition(4, 1),
+        raster = lib_raster.getPosition(2, 5),
         label = "ESC VOLTAGE",
         value = "22.8",
         row_merge = 1,
         column_merge = 2,
         text_color = colors.lightGreen,
-        background_color = colors.darkGreen,
-        text_size = DBLSIZE
+        background_color = colors.darkGreen
     })
 
     lib_textview.labelValueView({
-        raster = lib_raster.getPosition(4, 3),
+        raster = lib_raster.getPosition(3, 5),
         label = "ESC CURRENT",
         value = "186.5",
         row_merge = 1,
         column_merge = 2,
         text_color = colors.lightGreen,
-        background_color = colors.darkGreen,
-        text_size = DBLSIZE
+        background_color = colors.darkGreen
 
     })
 
     lib_textview.labelValueView({
-        raster = lib_raster.getPosition(2, 6),
+        raster = lib_raster.getPosition(4, 6),
         label = "ESC °C",
         value = "29",
         row_merge = 1,
         column_merge = 1,
         text_color = colors.lightGreen,
-        background_color = colors.darkGreen,
-        text_size = MIDSIZE
+        background_color = colors.darkGreen
     })
 
     lib_bar.drawBar({

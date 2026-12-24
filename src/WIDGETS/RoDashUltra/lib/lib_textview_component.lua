@@ -9,18 +9,53 @@ local MARGIN = 2
 --- Expected parameters:
 --- {
 ---   raster,               -- { x, y, column_width, row_height }
----   row_merge,            -- use 1 for non-merging
----   column_merge          -- use 1 for non-merging
+---   row_merge,            -- use <=1 for non-merging [ 0.1 .... n ]
+---   column_merge          -- use <=1 for non-merging [ 0.1 .... n ]
 --- }
 ---
 local function calculateTextSize(par)
-    if par.column_merge <= 1 or par.raster.column_width <= 74 or par.raster.row_height <= 60 then
+    local column_w = par.raster.column_width * par.column_merge
+    local row_h = par.raster.row_height * par.row_merge
+
+    if par.column_merge <= 1 or  par.row_merge < 1 or column_w <= 74 or row_h <= 60 then
         return MIDSIZE
     elseif par.row_merge <= 1 then
         return DBLSIZE
     else
         return XXLSIZE
     end
+end
+
+---
+--- Expected parameters:
+--- {
+---     value,
+---     raster,         -- { x, y, column_width, row_height }
+---     row_merge,      -- use <=1 for non-merging [ 0.1 .... n ]
+---     column_merge,   -- use <=1 for non-merging [ 0.1 .... n ]
+---     text_color,
+---     margin          -- set 0 for no y-as margin
+--- }
+---
+local function drawTextValue(par)
+    local text_size = calculateTextSize({
+        raster = par.raster,
+        row_merge = par.row_merge,
+        column_merge = par.column_merge
+    })
+
+    local column_w = par.column_merge * par.raster.column_width
+    local row_h = par.row_merge * par.raster.row_height
+    local flags = text_size + SHADOWED + par.text_color
+    local column_center_x = column_w / 2
+    local row_center_y = row_h / 2
+    local text_size_w, text_size_h = lcd.sizeText(par.value, flags)
+    lcd.drawText(
+            par.raster.x + column_center_x - (text_size_w / 2),
+            par.raster.y + row_center_y - (text_size_h / 2) + par.margin,
+            par.value,
+            flags)
+
 end
 
 ---
@@ -31,19 +66,17 @@ end
 ---   raster,               -- { x, y, column_width, row_height }
 ---   label,
 ---   value,
----   row_merge,            -- use 1 for non-merging
----   column_merge,         -- use 1 for non-merging
+---   row_merge,            -- use <=1 for non-merging [ 0.1 .... n ]
+---   column_merge,         -- use <=1 for non-merging [ 0.1 .... n ]
 ---   text_color,           -- text and border color
 ---   background_color,
----   text_size
 --- }
 ---
 function TEXT_VIEW_COMPONENTS.labelValueView(par)
     local column_w = par.column_merge * par.raster.column_width
     local row_h = par.row_merge * par.raster.row_height
 
-    lib_util.drawRoundedBorder(
-            {
+    lib_util.drawRoundedBorder({
                 x = par.raster.x + MARGIN,
                 y = par.raster.y + MARGIN,
                 w = column_w - MARGIN * 2,
@@ -61,21 +94,15 @@ function TEXT_VIEW_COMPONENTS.labelValueView(par)
             par.label, SMLSIZE + SHADOWED + par.text_color)
 
     -- value
-    local text_size = calculateTextSize({
-        raster = par.raster,
-        row_merge = par.row_merge,
-        column_merge = par.column_merge
-    })
+    drawTextValue({
+                value = par.value,
+                raster = par.raster,
+                row_merge = par.row_merge,
+                column_merge = par.column_merge,
+                text_color = par.text_color,
+                margin = (MARGIN * 2)
+            })
 
-    local flags = text_size + SHADOWED + par.text_color
-    local column_center_x = column_w / 2
-    local row_center_y = row_h / 2
-    local text_size_w, text_size_h = lcd.sizeText(par.value, flags)
-    lcd.drawText(
-            par.raster.x + column_center_x - (text_size_w / 2),
-            par.raster.y + row_center_y - (text_size_h / 2) + (MARGIN * 2),
-            par.value,
-            flags)
 end
 
 ---
@@ -85,17 +112,17 @@ end
 --- {
 ---   raster,               -- { x, y, column_width, row_height }
 ---   value,
----   column_merge,         -- use 1 for non-merging
+---   column_merge,         -- use <=1 for non-merging [ 0.1 .... n ]
+---   row_merge,            -- use <=1 for non-merging [ 0.1 .... n ]
 ---   text_color,           -- text and border color
 ---   background_color
 --- }
 ---
-function TEXT_VIEW_COMPONENTS.smallBoldTextView(par)
+function TEXT_VIEW_COMPONENTS.textBoldView(par)
     local column_w = par.column_merge * par.raster.column_width
-    local row_h = par.raster.row_height * 0.7
+    local row_h = par.row_merge * par.raster.row_height
 
-    lib_util.drawRoundedBorder(
-            {
+    lib_util.drawRoundedBorder({
                 x = par.raster.x + MARGIN,
                 y = par.raster.y + MARGIN,
                 w = column_w - MARGIN * 2,
@@ -107,15 +134,15 @@ function TEXT_VIEW_COMPONENTS.smallBoldTextView(par)
             })
 
     -- value
-    local flags = MIDSIZE + SHADOWED + par.text_color
-    local center_value_x = column_w / 2
-    local row_center_y = row_h / 2
-    local text_size_w, text_size_h = lcd.sizeText(par.value, flags)
-    lcd.drawText(
-            par.raster.x + center_value_x - (text_size_w / 2),
-            par.raster.y + row_center_y - (text_size_h / 2),
-            par.value,
-            flags)
+    drawTextValue({
+        value = par.value,
+        raster = par.raster,
+        row_merge = par.row_merge,
+        column_merge = par.column_merge,
+        text_color = par.text_color,
+        margin = 0
+    })
+
 end
 
 return TEXT_VIEW_COMPONENTS
