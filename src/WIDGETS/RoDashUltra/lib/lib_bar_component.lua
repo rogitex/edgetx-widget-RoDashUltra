@@ -17,6 +17,9 @@ local bar_settings = {
     timerLast = -1
 }
 
+---
+--- Calculate's the status color of the battery bar
+---
 local function getBarColor(percentage)
     if percentage < 15 then
         return lcd.RGB(139, 30, 30)
@@ -29,6 +32,9 @@ local function getBarColor(percentage)
     end
 end
 
+---
+---
+---
 local function sound(availablePercentage)
     if bar_settings.lowBatteryCall <= 0 then
         return

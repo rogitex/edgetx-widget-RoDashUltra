@@ -38,31 +38,39 @@ end
 ---
 local function drawHeader(widget)
 
+    -- Show timer
     lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 1),
         row_merge = 0.7,
         column_merge = 1,
-        value = "00:00",
+        value = lib_util.getTimeInMinAndSec(widget.tlmTimer),
         text_color = colors.light,
         background_color = colors.mild
     })
 
+    -- Model name
     lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 2),
         row_merge = 0.7,
         column_merge = 4,
-        value = "RS7 ULTRA 12S",
+        value = model.getInfo().name,
         text_color = colors.light,
         background_color = colors.mild
     })
 
+    local tx_battery_status_color = lib_util.getTxBatteryColor({
+        current_voltage = widget.tlmTxVoltage,
+        colors = colors
+    })
+
+    -- The battery status of the radio
     lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 6),
         row_merge = 0.7,
         column_merge = 1,
-        value = "7.9V",
+        value = string.format("%.1fV", widget.tlmTxVoltage),
         text_color = colors.light,
-        background_color = colors.mild
+        background_color = tx_battery_status_color
     })
 
 end

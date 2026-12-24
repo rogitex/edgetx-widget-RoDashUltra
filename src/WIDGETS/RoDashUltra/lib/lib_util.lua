@@ -57,5 +57,41 @@ function UTILS.drawHorizontalLine(x, y, width, thickness, color)
     end
 end
 
+---
+--- Expected parameters:
+---     timer
+---
+function UTILS.getTimeInMinAndSec(timer)
+    local minutes = math.floor(timer / 60)
+    local seconds = timer % 60
+    return string.format("%02d:%02d", minutes, seconds)
+end
+
+---
+--- Support of the TX battery voltage status
+--- Pattern [ Voltage | >= 7.82  green | >= 7.48 yellow | >= 7.18 orange | red ]
+---
+--- Expected parameters:
+--- {
+---     current_voltage,
+---     colors  {
+---                 status_green,
+---                 status_yellow,
+---                 status_orange,
+---                 status_red
+---             }
+--- }
+---
+function UTILS.getTxBatteryColor(par)
+    if par.current_voltage >= 7.65 then
+        return par.colors.status_green
+    elseif par.current_voltage >= 7.40 then
+        return par.colors.status_yellow
+    elseif par.current_voltage >= 7.25 then
+        return par.colors.status_orange
+    else
+        return par.colors.status_red
+    end
+end
 
 return UTILS

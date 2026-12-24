@@ -15,6 +15,11 @@ local WIDGET_NAME = "RoDashUltra"
 local chunkFlyScreen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")
 local fly_screen = chunkFlyScreen()
 
+--- TELEMETRY ID'S
+local TLM_TIMER_ID = getFieldInfo("timer1").id
+local TLM_TX_VOLT_ID = getFieldInfo("tx-voltage").id
+local TLM_BUTTON_ENTER_ID = getFieldInfo("SW6").id
+
 --- OPTIONS
 local options = {
 
@@ -24,12 +29,24 @@ local colors = {
     dark  = lcd.RGB(49, 92, 67),
     mild  = lcd.RGB(85, 128, 96),
     light = lcd.RGB(168, 213, 162),
-    status_green = lcd.RGB(139, 30, 30),
+    status_green = lcd.RGB(23, 107, 58),
     status_yellow = lcd.RGB(163, 149, 0),
     status_orange = lcd.RGB(173, 87, 0),
     status_red = lcd.RGB(139, 30, 30)
 }
 
+---
+---
+---
+local function refreshValues(widget)
+
+    -- static telemetry values
+    widget.tlmTimer = getValue(TLM_TIMER_ID)
+    widget.tlmTxVoltage = getValue(TLM_TX_VOLT_ID)
+    widget.tlmButtonEnter = getValue(TLM_BUTTON_ENTER_ID)
+
+
+end
 
 -----------------------------------------------
 --- RM WIDGET FUNCTIONS
@@ -47,6 +64,11 @@ local function create(zone, options)
     local widget = {
         zone = zone,
         options = options,
+
+        -- Static telemetry values
+        tlmTimer = 0,
+        tlmTxVoltage = 0,
+        tlmButtonEnter = 0,
 
         tlmCapacity = 0,
         tlmBatteryPack= 5000,
@@ -80,13 +102,23 @@ end
 
 local function background(widget)
     -- Runs periodically only when widget instance is not visible
+
+    -- Telemetry
+    refreshValues(widget)
+
+    -- Component refresh of fly screen
     fly_screen.update(widget)
     return
 end
 
 local function refresh(widget, event, touchState)
+    -- Telemetry
+    refreshValues(widget)
 
+    -- Component refresh of fly screen
     fly_screen.update(widget)
+
+    -- Screen refresh
     fly_screen.draw(widget)
 
 end
