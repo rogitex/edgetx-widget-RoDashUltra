@@ -14,8 +14,8 @@ local WIDGET_NAME = "RoDashUltra"
 --- LIBRARY'S
 local chunkSimpleRaster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")
 local lib_raster = chunkSimpleRaster()
-local chunkViewComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_view_component.lua")
-local lib_view = chunkViewComponent()
+local chunkTextViewComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")
+local lib_textview = chunkTextViewComponent()
 
 --- OPTIONS
 local options = {
@@ -93,7 +93,7 @@ local function refresh(widget, event, touchState)
             colors.mildGreen
     )
 
-    lib_view.smallBoldTextView({
+    lib_textview.smallBoldTextView({
         raster = lib_raster.getPosition(1, 1),
         column_merge = 1,
         value = "00:00",
@@ -101,7 +101,7 @@ local function refresh(widget, event, touchState)
         background_color = colors.mildGreen
     })
 
-    lib_view.smallBoldTextView({
+    lib_textview.smallBoldTextView({
         raster = lib_raster.getPosition(1, 2),
         column_merge = 4,
         value = "RS7 ULTRA 12S",
@@ -109,7 +109,7 @@ local function refresh(widget, event, touchState)
         background_color = colors.mildGreen
     })
 
-    lib_view.smallBoldTextView({
+    lib_textview.smallBoldTextView({
         raster = lib_raster.getPosition(1, 6),
         column_merge = 1,
         value = "7.9V",
@@ -117,7 +117,7 @@ local function refresh(widget, event, touchState)
         background_color = colors.mildGreen
     })
 
-    lib_view.labelValueView({
+    lib_textview.labelValueView({
         raster = lib_raster.getPosition(2, 1),
         label = "RPM",
         value = "2080",
@@ -128,7 +128,7 @@ local function refresh(widget, event, touchState)
         text_size = XXLSIZE
     })
 
-    lib_view.labelValueView({
+    lib_textview.labelValueView({
         raster = lib_raster.getPosition(4, 1),
         label = "ESC VOLTAGE",
         value = "22.8",
@@ -139,7 +139,7 @@ local function refresh(widget, event, touchState)
         text_size = DBLSIZE
     })
 
-    lib_view.labelValueView({
+    lib_textview.labelValueView({
         raster = lib_raster.getPosition(4, 3),
         label = "ESC CURRENT",
         value = "186.5",
@@ -151,7 +151,7 @@ local function refresh(widget, event, touchState)
 
     })
 
-    lib_view.labelValueView({
+    lib_textview.labelValueView({
         raster = lib_raster.getPosition(2, 6),
         label = "ESC °C",
         value = "29",
@@ -162,7 +162,7 @@ local function refresh(widget, event, touchState)
         text_size = MIDSIZE
     })
 
-    lib_view.labelValueView({
+    lib_textview.labelValueView({
         raster = lib_raster.getPosition(5, 1),
         label = "BATTERY BAR",
         value = "#################### 85%",

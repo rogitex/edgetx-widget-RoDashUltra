@@ -1,37 +1,12 @@
-local COMPONENTS = {}
+local TEXT_VIEW_COMPONENTS = {}
+
+local chunkUtil = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")
+local lib_util = chunkUtil()
 
 local MARGIN = 2
 
 ---
---- Draws a filled rectangle with rounded border. Created bij chatGPT
----
-local function drawRoundedBorder(x, y, w, h, radius, thickness, borderColor, fillColor)
-
-    local r = radius
-    local t = thickness
-    local ri = r - t
-
-    lcd.drawFilledRectangle(x+r, y, w-2*r, h, borderColor)
-    lcd.drawFilledRectangle(x, y+r, w, h-2*r, borderColor)
-
-    lcd.drawFilledCircle(x+r, y+r, r, borderColor)
-    lcd.drawFilledCircle(x+w-r-1, y+r, r, borderColor)
-    lcd.drawFilledCircle(x+r, y+h-r-1, r, borderColor)
-    lcd.drawFilledCircle(x+w-r-1, y+h-r-1, r, borderColor)
-
-    -- Binnenste vorm uitsparen
-    lcd.drawFilledRectangle(x+r, y+t, w-2*r, h-2*t, fillColor)
-    lcd.drawFilledRectangle(x+t, y+r, w-2*t, h-2*r, fillColor)
-
-    lcd.drawFilledCircle(x+r, y+r, ri, fillColor)
-    lcd.drawFilledCircle(x+w-r-1, y+r, ri, fillColor)
-    lcd.drawFilledCircle(x+r, y+h-r-1, ri, fillColor)
-    lcd.drawFilledCircle(x+w-r-1, y+h-r-1, ri, fillColor)
-
-end
-
----
----Expected parameters:
+--- Expected parameters:
 --- {
 ---   raster,               -- { x, y, column_width, row_height }
 ---   row_merge,            -- use 1 for non-merging
@@ -63,20 +38,21 @@ end
 ---   text_size
 --- }
 ---
-function COMPONENTS.labelValueView(par)
+function TEXT_VIEW_COMPONENTS.labelValueView(par)
     local column_w = par.column_merge * par.raster.column_width
     local row_h = par.row_merge * par.raster.row_height
 
-    drawRoundedBorder(
-            par.raster.x + MARGIN,
-            par.raster.y + MARGIN,
-            column_w - MARGIN * 2,
-            row_h - MARGIN * 2,
-            10,
-            2,
-            par.text_color,
-            par.background_color
-    )
+    lib_util.drawRoundedBorder(
+            {
+                x = par.raster.x + MARGIN,
+                y = par.raster.y + MARGIN,
+                w = column_w - MARGIN * 2,
+                h = row_h - MARGIN * 2,
+                radius = 10,
+                thickness = 2,
+                borderColor = par.text_color,
+                fillColor = par.background_color
+            })
 
     -- label
     lcd.drawText(
@@ -114,20 +90,21 @@ end
 ---   background_color
 --- }
 ---
-function COMPONENTS.smallBoldTextView(par)
+function TEXT_VIEW_COMPONENTS.smallBoldTextView(par)
     local column_w = par.column_merge * par.raster.column_width
     local row_h = par.raster.row_height * 0.7
 
-    drawRoundedBorder(
-            par.raster.x + MARGIN,
-            par.raster.y + MARGIN,
-            column_w - MARGIN * 2,
-            row_h - MARGIN * 2,
-            15,
-            3,
-            par.text_color,
-            par.background_color
-    )
+    lib_util.drawRoundedBorder(
+            {
+                x = par.raster.x + MARGIN,
+                y = par.raster.y + MARGIN,
+                w = column_w - MARGIN * 2,
+                h = row_h - MARGIN * 2,
+                radius = 15,
+                thickness = 3,
+                borderColor = par.text_color,
+                fillColor = par.background_color
+            })
 
     -- value
     local flags = MIDSIZE + SHADOWED + par.text_color
@@ -141,4 +118,4 @@ function COMPONENTS.smallBoldTextView(par)
             flags)
 end
 
-return COMPONENTS
+return TEXT_VIEW_COMPONENTS

@@ -1,0 +1,42 @@
+local UTILS = {}
+
+---
+--- Draws a filled rectangle with rounded border. Created bij chatGPT
+---
+--- Expected parameters:
+--- {
+---  x,
+---  y,
+---  w,
+---  h,
+---  radius,
+---  thickness,
+---  borderColor,
+---  fillColor
+--- }
+---
+function UTILS.drawRoundedBorder(par)
+    local radius = par.radius
+    local thickness = par.thickness
+    local ri = radius - thickness
+
+    lcd.drawFilledRectangle(par.x + radius, par.y, par.w - 2 * radius, par.h, par.borderColor)
+    lcd.drawFilledRectangle(par.x, par.y + radius, par.w, par.h - 2 * radius, par.borderColor)
+
+    lcd.drawFilledCircle(par.x + radius, par.y + radius, radius, par.borderColor)
+    lcd.drawFilledCircle(par.x + par.w - radius - 1, par.y + radius, radius, par.borderColor)
+    lcd.drawFilledCircle(par.x + radius, par.y + par.h - radius - 1, radius, par.borderColor)
+    lcd.drawFilledCircle(par.x + par.w - radius - 1, par.y + par.h - radius - 1, radius, par.borderColor)
+
+    -- Binnenste vorm uitsparen
+    lcd.drawFilledRectangle(par.x + radius, par.y + thickness, par.w - 2 * radius, par.h - 2 * thickness, par.fillColor)
+    lcd.drawFilledRectangle(par.x + thickness, par.y + radius, par.w - 2 * thickness, par.h - 2 * radius, par.fillColor)
+
+    lcd.drawFilledCircle(par.x + radius, par.y + radius, ri, par.fillColor)
+    lcd.drawFilledCircle(par.x + par.w - radius - 1, par.y + radius, ri, par.fillColor)
+    lcd.drawFilledCircle(par.x + radius, par.y + par.h - radius - 1, ri, par.fillColor)
+    lcd.drawFilledCircle(par.x + par.w - radius - 1, par.y + par.h - radius - 1, ri, par.fillColor)
+
+end
+
+return UTILS
