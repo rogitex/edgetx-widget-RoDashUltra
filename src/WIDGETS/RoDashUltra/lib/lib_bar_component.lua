@@ -14,19 +14,18 @@ local bar_settings = {
     nextPercentage = 90,
     lowBatteryCall = 5,
     intervalCall = 500, -- 10ms * 500 ==> 5 sec
-    timerLast = -1,
-    text_color = WHITE
+    timerLast = -1
 }
 
 local function getBarColor(percentage)
     if percentage < 15 then
-        return lcd.RGB(235, 0, 0)
+        return lcd.RGB(139, 30, 30)
     elseif percentage < 30 then
-        return lcd.RGB(232, 136, 0)
+        return lcd.RGB(173, 87, 0)
     elseif percentage < 45 then
-        return lcd.RGB(224, 232, 0)
+        return lcd.RGB(163, 149, 0)
     else
-        return lcd.RGB(0, 235, 0)
+        return lcd.RGB(23, 107, 58)
     end
 end
 
@@ -51,9 +50,6 @@ local function sound(availablePercentage)
         bar_settings.nextPercentage = bar_settings.nextPercentage - 10
     end
 end
-
--------
-
 
 ---
 --- Resets the bar-settings to begin
@@ -122,10 +118,10 @@ function BAR_COMPONENTS.drawBar(par)
                 fillColor = par.background_color
             })
 
-    local barW = column_w - MARGIN * 2
-    local barH = row_h - MARGIN * 2
-    local barX = par.raster.x + MARGIN
-    local barY = par.raster.y + MARGIN
+    local barW = column_w - MARGIN * 10
+    local barH = row_h - MARGIN * 10
+    local barX = par.raster.x + MARGIN * 5
+    local barY = par.raster.y + MARGIN * 5
     local widget = par.widget
 
     -- Calculate available percentage
@@ -133,11 +129,10 @@ function BAR_COMPONENTS.drawBar(par)
 
     -- todo refactor sound outside the drawBar function!!
     -- If sound call is necessary
-    -- sound(availablePercentage)
+    sound(availablePercentage)
     -- todo end
 
-    local barBackgroundColor = lcd.RGB(80, 80, 80)
-    local barColor = widget.tlmRqly > 0 and getBarColor(availablePercentage) or barBackgroundColor
+    local barColor = widget.tlmRqly > 0 and getBarColor(availablePercentage) or par.background_color
 
     -- INDICATOR
     local wBarAvailable = ((barW / 100) * availablePercentage)
@@ -159,11 +154,11 @@ function BAR_COMPONENTS.drawBar(par)
                 barY,
                 wBackgroundBar < barW and wBackgroundBar or barW,
                 barH,
-                barBackgroundColor)
+                par.background_color)
     end
 
     local threshold = widget.tlmBatteryPack - ((widget.tlmAlarmPercentage / 100) * widget.tlmBatteryPack)
-    local textColor = (threshold > widget.tlmCapacity and bar_settings.text_color or RED)
+    local textColor = (threshold > widget.tlmCapacity and par.border_color or RED)
 
     -- PERCENTAGE TEXT
     lcd.drawText(
@@ -181,56 +176,14 @@ function BAR_COMPONENTS.drawBar(par)
 
     -- BATTERY PACK TEXT
     local batteryPack = string.format(BATTERY_PACK_FORMAT, widget.cellCount, widget.tlmBatteryPack)
-    local wText = lcd.sizeText(batteryPack, DBLSIZE + bar_settings.text_color)
+    local wText = lcd.sizeText(batteryPack, DBLSIZE + par.border_color)
     local xText = barX + barW - wText - 5
     lcd.drawText(
             xText,
             barY + 1,
             batteryPack,
-            DBLSIZE + (widget.cellCount ~= 0 and bar_settings.text_color or RED))
+            DBLSIZE + (widget.cellCount ~= 0 and par.border_color or RED))
 
-
-
-end
-
----
---- Draws a filled rectangle with rounded border and text. Style is small and bold.
----
---- Expected parameters:
---- {
----   raster,               -- { x, y, column_width, row_height }
----   value,
----   column_merge,         -- use 1 for non-merging
----   text_color,           -- text and border color
----   background_color
---- }
----
-function BAR_COMPONENTS.smallBoldTextView(par)
-    local column_w = par.column_merge * par.raster.column_width
-    local row_h = par.raster.row_height * 0.7
-
-    lib_util.drawRoundedBorder(
-            {
-                x = par.raster.x + MARGIN,
-                y = par.raster.y + MARGIN,
-                w = column_w - MARGIN * 2,
-                h = row_h - MARGIN * 2,
-                radius = 15,
-                thickness = 3,
-                borderColor = par.text_color,
-                fillColor = par.background_color
-            })
-
-    -- value
-    local flags = MIDSIZE + SHADOWED + par.text_color
-    local center_value_x = column_w / 2
-    local row_center_y = row_h / 2
-    local text_size_w, text_size_h = lcd.sizeText(par.value, flags)
-    lcd.drawText(
-            par.raster.x + center_value_x - (text_size_w / 2),
-            par.raster.y + row_center_y - (text_size_h / 2),
-            par.value,
-            flags)
 end
 
 return BAR_COMPONENTS

@@ -55,11 +55,11 @@ local function create(zone, options)
         zone = zone,
         options = options,
 
-        tlmCapacity = 75,            -- (required)
-        tlmBatteryPack= 5000,         -- (required)
-        tlmAlarmPercentage = 40,     -- (required)
-        tlmRqly = 100,                -- (required)
-        cellCount = 6               -- (required)
+        tlmCapacity = 0,
+        tlmBatteryPack= 5000,
+        tlmAlarmPercentage = 40,
+        tlmRqly = 100,
+        cellCount = 6
 
     }
 
@@ -176,7 +176,7 @@ local function refresh(widget, event, touchState)
         row_merge = 1,
         column_merge = 6,
         border_color = colors.lightGreen,
-        background_color = colors.mildGreen
+        background_color = colors.darkGreen
     })
 
 end
