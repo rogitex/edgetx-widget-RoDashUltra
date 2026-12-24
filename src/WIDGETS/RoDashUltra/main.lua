@@ -14,15 +14,42 @@ local WIDGET_NAME = "RoDashUltra"
 --- LIBRARY'S
 local chunkFlyScreen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")
 local fly_screen = chunkFlyScreen()
+local chunkLibUtil = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")
+local lib_util = chunkLibUtil()
 
 --- TELEMETRY ID'S
 local TLM_TIMER_ID = getFieldInfo("timer1").id
 local TLM_TX_VOLT_ID = getFieldInfo("tx-voltage").id
 local TLM_BUTTON_ENTER_ID = getFieldInfo("SW6").id
 
+--- CAPACITY SELECTIONS
+local BATTERY_CAPACITIES = {
+    5000, 3300, 750
+}
+
+--- ALARM SELECTIONS
+local ALARM_CAP_PERCENTAGES = {
+    25, 30, 35, 40, 45, 50, 55, 60
+}
+
 --- OPTIONS
 local options = {
-
+    { "TlmHeadSpeed", SOURCE, DEFAULT_SOURCE },
+    { "TlmCapacity" , SOURCE, DEFAULT_SOURCE },
+    { "TlmEscVoltage" , SOURCE, DEFAULT_SOURCE },
+    { "TlmEscCurrent" , SOURCE, DEFAULT_SOURCE },
+    { "TlmEscTemp" , SOURCE, DEFAULT_SOURCE },
+    { "TlmBecVoltage" , SOURCE, DEFAULT_SOURCE },
+    { "TlmBecCurrent" , SOURCE, DEFAULT_SOURCE },
+    { "TlmBecTemp" , SOURCE, DEFAULT_SOURCE },
+    { "TlmRqly" , SOURCE, DEFAULT_SOURCE },
+    { "TlmRsnr" , SOURCE, DEFAULT_SOURCE },
+    { "Tlm1Rss" , SOURCE, DEFAULT_SOURCE },
+    { "Tlm2Rss" , SOURCE, DEFAULT_SOURCE },
+    { "TlmPid" , SOURCE, DEFAULT_SOURCE },
+    { "TlmRte" , SOURCE, DEFAULT_SOURCE },
+    { "BattCapacity", CHOICE, 1, BATTERY_CAPACITIES },
+    { "CapacityAlarmPercentage", CHOICE, 4, ALARM_CAP_PERCENTAGES}
 }
 
 local colors = {
@@ -45,6 +72,56 @@ local function refreshValues(widget)
     widget.tlmTxVoltage = getValue(TLM_TX_VOLT_ID)
     widget.tlmButtonEnter = getValue(TLM_BUTTON_ENTER_ID)
 
+    -- Telemetry option values
+    widget.tlmHeadSpeed = widget.options.TlmHeadSpeed > 0 and getValue(widget.tlmHeadSpeedId) or 0
+    widget.tlmCapacity = widget.options.TlmCapacity > 0 and getValue(widget.tlmCapacityId) or 0
+    widget.tlmEscVoltage = widget.options.TlmEscVoltage > 0 and getValue(widget.tlmEscVoltageId) or 0
+    widget.tlmEscCurrent = widget.options.TlmEscCurrent > 0 and getValue(widget.tlmEscCurrentId) or 0
+    widget.tlmEscTemp = widget.options.TlmEscTemp > 0 and getValue(widget.tlmEscTempId) or 0
+    widget.tlmBecVoltage = widget.options.TlmBecVoltage > 0 and getValue(widget.tlmBecVoltageId) or nil
+    widget.tlmBecCurrent = widget.options.TlmBecCurrent > 0 and getValue(widget.tlmBecCurrentId) or nil
+    widget.tlmBecTemp = widget.options.TlmBecTemp > 0 and getValue(widget.tlmBecTempId) or nil
+    widget.tlmRqly = widget.options.TlmRqly > 0 and getValue(widget.tlmRqlyId) or 0
+    widget.tlmRsnr = widget.options.TlmRsnr > 0 and getValue(widget.tlmRsnrId) or 0
+    widget.tlm1Rss = widget.options.Tlm1Rss > 0 and getValue(widget.tlm1RssId) or 0
+    widget.tlm2Rss = widget.options.Tlm2Rss > 0 and getValue(widget.tlm2RssId) or 0
+    widget.tlmPid = widget.options.TlmPid > 0 and getValue(widget.tlmPidId) or 0
+    widget.tlmRte = widget.options.TlmRte > 0 and getValue(widget.tlmRteId) or 0
+
+    ---- Calculate max values
+    widget.maxHeadspeed = lib_util.getMaxValue(widget.maxHeadspeed, widget.tlmHeadSpeed)
+    widget.maxEscVoltage = lib_util.getMaxValue(widget.maxEscVoltage, widget.tlmEscVoltage)
+    widget.maxEscCurrent = lib_util.getMaxValue(widget.maxEscCurrent, widget.tlmEscCurrent)
+    widget.maxPower = widget.maxEscVoltage * widget.maxEscCurrent
+    widget.maxEscTemp = lib_util.getMaxValue(widget.maxEscTemp, widget.tlmEscTemp)
+    widget.maxBecTemp = lib_util.getMaxValue(widget.maxBecTemp, widget.tlmBecTemp)
+    widget.cellCount = lib_util.getCellCount(widget.maxEscVoltage)
+
+    widget.tlmBatteryPack = BATTERY_CAPACITIES[widget.options.BattCapacity]
+    widget.tlmAlarmPercentage = ALARM_CAP_PERCENTAGES[widget.options.CapacityAlarmPercentage]
+
+end
+
+---
+---
+---
+local function init(widget)
+
+    -- init telemetry ID's
+    widget.tlmHeadSpeedId = lib_util.getFieldId(widget.options.TlmHeadSpeed)
+    widget.tlmCapacityId = lib_util.getFieldId(widget.options.TlmCapacity)
+    widget.tlmEscVoltageId = lib_util.getFieldId(widget.options.TlmEscVoltage)
+    widget.tlmEscCurrentId = lib_util.getFieldId(widget.options.TlmEscCurrent)
+    widget.tlmEscTempId = lib_util.getFieldId(widget.options.TlmEscTemp)
+    widget.tlmBecVoltageId = lib_util.getFieldId(widget.options.TlmBecVoltage)
+    widget.tlmBecCurrentId = lib_util.getFieldId(widget.options.TlmBecCurrent)
+    widget.tlmBecTempId = lib_util.getFieldId(widget.options.TlmBecTemp)
+    widget.tlmRqlyId = lib_util.getFieldId(widget.options.TlmRqly)
+    widget.tlmRsnrId = lib_util.getFieldId(widget.options.TlmRsnr)
+    widget.tlm1RssId = lib_util.getFieldId(widget.options.Tlm1Rss)
+    widget.tlm2RssId = lib_util.getFieldId(widget.options.Tlm2Rss)
+    widget.tlmPidId = lib_util.getFieldId(widget.options.TlmPid)
+    widget.tlmRteId = lib_util.getFieldId(widget.options.TlmRte)
 
 end
 
@@ -68,13 +145,53 @@ local function create(zone, options)
         -- Static telemetry values
         tlmTimer = 0,
         tlmTxVoltage = 0,
-        tlmButtonEnter = 0,
+        tlmBatteryPack = 0,      -- 5000 or 3300 etc...
+        tlmAlarmPercentage = 0,  -- 40% or 35% etc..
+        tlmButtonEnter = 0,      -- Toggle switch SW6
 
+        -- Telemetry values
+        tlmHeadSpeed = 0,
         tlmCapacity = 0,
-        tlmBatteryPack= 5000,
-        tlmAlarmPercentage = 40,
-        tlmRqly = 100,
-        cellCount = 6
+        tlmEscVoltage = 0,
+        tlmEscCurrent = 0,
+        tlmEscTemp = 0,
+        tlmBecVoltage = nil,
+        tlmBecCurrent = nil,
+        tlmBecTemp = nil,
+        tlmRqly = 0,
+        tlmRsnr = 0,
+        tlm1Rss = 0,
+        tlm2Rss = 0,
+        tlmPid = nil,
+        tlmRte = nil,
+
+        -- Telemetry ID's
+        tlmHeadSpeedId = nil,
+        tlmCapacityId = nil,
+        tlmEscVoltageId = nil,
+        tlmEscCurrentId = nil,
+        tlmEscTempId = nil,
+        tlmBecVoltageId = nil,
+        tlmBecCurrentId = nil,
+        tlmBecTempId = nil,
+        tlmRqlyId = nil,
+        tlmRsnrId = nil,
+        tlm1RssId = nil,
+        tlm2RssId = nil,
+        tlmPidId = nil,
+        tlmRteId = nil,
+
+        -- Calculate max values
+        maxHeadspeed = 0,
+        maxEscVoltage = 0,
+        maxEscCurrent = 0,
+        maxPower = 0,
+        maxEscTemp = 0,
+        maxBecTemp = 0,
+        cellCount = 0,
+
+        -- Last values
+        tlmRqlyLast = 0 -- used in reset function
 
     }
 
@@ -87,6 +204,9 @@ local function create(zone, options)
         colors = colors
     })
 
+    -- re-init telemetry ID's
+    init(widget)
+
     -- Return widget table to EdgeTX
     return widget
 end
@@ -97,6 +217,12 @@ local function update(widget, options)
 
     -- Runs if options are changed from the Widget Settings menu
     widget.options = options
+
+    -- re-init telemetry ID's
+    init(widget)
+
+    -- Telemetry
+    refreshValues(widget)
 
 end
 

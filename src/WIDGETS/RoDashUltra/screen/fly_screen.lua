@@ -81,10 +81,10 @@ end
 local function drawBody(widget)
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(2, 1),
-        label = "RPM",
+        label = "HEADSPEED RPM",
         value = "2080",
         row_merge = 2,
-        column_merge = 2,
+        column_merge = 3,
         text_color = colors.light,
         background_color = colors.dark
     })

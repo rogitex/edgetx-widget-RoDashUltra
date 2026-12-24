@@ -94,4 +94,38 @@ function UTILS.getTxBatteryColor(par)
     end
 end
 
+---
+---
+---
+function UTILS.getFieldId(source)
+    local info = getFieldInfo(source)
+    return info and info.id
+end
+
+---
+---
+---
+function UTILS.getCellCount(inputVoltage)
+    for cells = 1, 14 do
+        local minVoltage = cells * 3.899
+        local maxVoltage = cells * 4.201
+
+        if inputVoltage >= minVoltage and inputVoltage <= maxVoltage then
+            return cells
+        end
+    end
+
+    return 0 -- ongeldige spanning
+end
+
+---
+---
+---
+function UTILS.getMaxValue(maxValue, currentValue)
+    if maxValue == nil or currentValue == nil then
+        return 0
+    end
+    return currentValue > maxValue and currentValue or maxValue
+end
+
 return UTILS
