@@ -1,16 +1,11 @@
 local FLY_SCREEN = {}
 
 --- LIBRARY'S
-local chunkConstants = loadScript("/WIDGETS/RoDashUltra/constants.lua")
-local constants = chunkConstants()
-local chunkSimpleRaster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")
-local lib_raster = chunkSimpleRaster()
-local chunkTextViewComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")
-local lib_textview = chunkTextViewComponent()
-local chunkBarComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_bar_component.lua")
-local lib_bar = chunkBarComponent()
-local chunkUtil = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")
-local lib_util = chunkUtil()
+local constants = loadScript("/WIDGETS/RoDashUltra/constants.lua")()
+local lib_raster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")()
+local lib_textview = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")()
+local lib_bar = loadScript("/WIDGETS/RoDashUltra/lib/lib_bar_component.lua")()
+local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
 
 local colors = {}
 

@@ -9,12 +9,16 @@
 ------------------------------------------------
 
 --- LIBRARY'S
-local chunkConstants = loadScript("/WIDGETS/RoDashUltra/constants.lua")
-local constants = chunkConstants()
-local chunkFlyScreen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")
-local fly_screen = chunkFlyScreen()
-local chunkLibUtil = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")
-local lib_util = chunkLibUtil()
+local constants = loadScript("/WIDGETS/RoDashUltra/constants.lua")()
+local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
+
+--- SCREENS
+local fly_screen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")()
+local overview_screen = loadScript("/WIDGETS/RoDashUltra/screen/overview_screen.lua")()
+
+--- CONTROLS
+--local button_controller = loadScript("/WIDGETS/RoDashUltra/control/button.lua")()
+--local screen_controller = loadScript("/WIDGETS/RoDashUltra/control/screen.lua")()
 
 --- TELEMETRY ID'S
 local TLM_TIMER_ID = getFieldInfo("timer1").id
@@ -86,13 +90,15 @@ local function refreshValues(widget)
     widget.tlmRte = widget.options.TlmRte > 0 and getValue(widget.tlmRteId) or 0
 
     ---- Calculate max values
+    widget.maxPower = lib_util.getMaxValue(widget.maxPower, widget.tlmEscVoltage * widget.tlmEscCurrent)
     widget.maxHeadspeed = lib_util.getMaxValue(widget.maxHeadspeed, widget.tlmHeadSpeed)
     widget.maxEscVoltage = lib_util.getMaxValue(widget.maxEscVoltage, widget.tlmEscVoltage)
     widget.maxEscCurrent = lib_util.getMaxValue(widget.maxEscCurrent, widget.tlmEscCurrent)
-    widget.maxPower = widget.maxEscVoltage * widget.maxEscCurrent
     widget.maxEscTemp = lib_util.getMaxValue(widget.maxEscTemp, widget.tlmEscTemp)
     widget.maxBecTemp = lib_util.getMaxValue(widget.maxBecTemp, widget.tlmBecTemp)
     widget.cellCount = lib_util.getCellCount(widget.maxEscVoltage)
+    widget.maxBecVoltage = lib_util.getMaxValue(widget.maxBecVoltage, widget.tlmBecVoltage)
+    widget.maxBecCurrent = lib_util.getMaxValue(widget.maxBecCurrent, widget.tlmBecCurrent)
 
     widget.tlmBatteryPack = constants.BATTERY_CAPACITIES[widget.options.BattCapacity]
     widget.tlmAlarmPercentage = constants.ALARM_CAP_PERCENTAGES[widget.options.CapacityAlarmPercentage]
@@ -107,11 +113,16 @@ local function resetAfterReconnect(widget)
         widget.maxHeadspeed = 0
         widget.maxEscVoltage = 0
         widget.maxEscCurrent = 0
+        widget.maxBecVoltage = 0
+        widget.maxBecCurrent = 0
         widget.maxPower = 0
+        widget.maxEscTemp = 0
+        widget.maxBecTemp = 0
 
-        --widget.maxValueWindowEnabled = 0
+    --widget.maxValueWindowEnabled = 0
 
         fly_screen.reset()
+        overview_screen.reset()
     end
 
     --if widget.tlmRqly == 0 and widget.tlmRqlyLast ~= 0 then
@@ -154,9 +165,11 @@ local function refreshAll(widget)
     active_colors.mild = colors.mild
     active_colors.dark = colors.dark
 
-    refreshValues(widget)           -- Telemetry
-    resetAfterReconnect(widget)     -- Reset values if necessary
-    fly_screen.refresh(widget)      -- Component refresh of fly screen
+    refreshValues(widget)               -- Telemetry
+    resetAfterReconnect(widget)         -- Reset values if necessary
+    fly_screen.refresh(widget)          -- Component refresh of fly screen
+    overview_screen.refresh(widget)     -- Component refresh of overview screen
+
 end
 
 -----------------------------------------------
@@ -219,6 +232,8 @@ local function create(zone, options)
         maxHeadspeed = 0,
         maxEscVoltage = 0,
         maxEscCurrent = 0,
+        maxBecVoltage = 0,
+        maxBecCurrent = 0,
         maxPower = 0,
         maxEscTemp = 0,
         maxBecTemp = 0,
@@ -234,6 +249,14 @@ local function create(zone, options)
         screen_width = zone.w,
         screen_height = zone.h,
         column_count = 6,
+        row_count = 5,
+        colors = active_colors
+    })
+
+    overview_screen.create({
+        screen_width = zone.w,
+        screen_height = zone.h,
+        column_count = 3,
         row_count = 5,
         colors = active_colors
     })
@@ -276,7 +299,6 @@ local function refresh(widget, event, touchState)
     fly_screen.draw(widget)
 
 end
-
 ------------------------------------------------
 --- END RM WIDGET FUNCTIONS
 ------------------------------------------------

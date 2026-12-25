@@ -1,7 +1,7 @@
 local TEXT_VIEW_COMPONENTS = {}
 
-local chunkUtil = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")
-local lib_util = chunkUtil()
+--- LIBRARY'S
+local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
 
 local MARGIN = 2
 

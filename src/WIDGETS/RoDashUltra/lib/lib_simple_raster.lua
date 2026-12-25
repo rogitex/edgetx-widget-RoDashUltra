@@ -1,8 +1,5 @@
 local RASTER = {}
 
---local columns = 6
---local rows = 5
-
 local settings = {
     screen_width = 480,
     screen_height = 320,
