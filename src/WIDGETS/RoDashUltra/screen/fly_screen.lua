@@ -1,6 +1,8 @@
 local FLY_SCREEN = {}
 
 --- LIBRARY'S
+local chunkConstants = loadScript("/WIDGETS/RoDashUltra/constants.lua")
+local constants = chunkConstants()
 local chunkSimpleRaster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")
 local lib_raster = chunkSimpleRaster()
 local chunkTextViewComponent = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")
@@ -178,7 +180,7 @@ local function drawBody(widget)
         raster = lib_raster.getPosition(4, 6),
         row_merge = 1,
         column_merge = 1,
-        value = "v0.0.1",
+        value = constants.VERSION,
         text_color = colors.mild,
         background_color = colors.dark
     })

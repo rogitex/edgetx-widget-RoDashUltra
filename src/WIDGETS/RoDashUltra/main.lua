@@ -8,10 +8,9 @@
 --- GLOBAL VARIABLES
 ------------------------------------------------
 
---- GENERAL
-local WIDGET_NAME = "RoDashUltra"
-
 --- LIBRARY'S
+local chunkConstants = loadScript("/WIDGETS/RoDashUltra/constants.lua")
+local constants = chunkConstants()
 local chunkFlyScreen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")
 local fly_screen = chunkFlyScreen()
 local chunkLibUtil = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")
@@ -22,107 +21,10 @@ local TLM_TIMER_ID = getFieldInfo("timer1").id
 local TLM_TX_VOLT_ID = getFieldInfo("tx-voltage").id
 local TLM_BUTTON_ENTER_ID = getFieldInfo("SW6").id
 
---- CAPACITY SELECTIONS
-local BATTERY_CAPACITIES = {
-    5000, 3300, 750
-}
-
---- ALARM SELECTIONS
-local ALARM_CAP_PERCENTAGES = {
-    25, 30, 35, 40, 45, 50, 55, 60
-}
-
---- DASHBOARD COLORS SELECTIONS
-local DASHBOARD_COLORS = {
-    {
-        name = "Soft Black",
-        dark  = lcd.RGB(32, 32, 32),
-        mild  = lcd.RGB(69, 69, 69),
-        light = lcd.RGB(218, 218, 218),
-    },
-    {
-        name = "Soft Blue",
-        dark  = lcd.RGB(41, 79, 112),
-        mild  = lcd.RGB(82, 127, 165),
-        light = lcd.RGB(226, 242, 255),
-    },
-    {
-        name = "Soft Brown",
-        dark  = lcd.RGB(86, 61, 41),
-        mild  = lcd.RGB(150, 112, 75),
-        light = lcd.RGB(240, 223, 197),
-    },
-    {
-        name = "Soft Gold",
-        dark  = lcd.RGB(98, 80, 44),
-        mild  = lcd.RGB(163, 139, 80),
-        light = lcd.RGB(244, 233, 201),
-    },
-    {
-        name = "Soft Green",
-        dark  = lcd.RGB(49, 92, 67),
-        mild  = lcd.RGB(85, 128, 96),
-        light = lcd.RGB(226, 239, 224),
-    },
-    {
-        name = "Soft Grey",
-        dark  = lcd.RGB(69, 75, 75),
-        mild  = lcd.RGB(116, 125, 124),
-        light = lcd.RGB(226, 233, 231),
-    },
-    {
-        name = "Soft Magenta",
-        dark  = lcd.RGB(102, 59, 89),
-        mild  = lcd.RGB(155, 99, 135),
-        light = lcd.RGB(251, 228, 242),
-    },
-    {
-        name = "Soft Navy Blue",
-        dark  = lcd.RGB(38, 59, 99),
-        mild  = lcd.RGB(75, 101, 148),
-        light = lcd.RGB(229, 235, 255),
-    },
-    {
-        name = "Soft Orange",
-        dark  = lcd.RGB(112, 67, 35),
-        mild  = lcd.RGB(168, 106, 61),
-        light = lcd.RGB(255, 232, 210),
-    },
-    {
-        name = "Soft Purple",
-        dark  = lcd.RGB(85, 68, 119),
-        mild  = lcd.RGB(137, 115, 173),
-        light = lcd.RGB(234, 226, 250),
-    },
-    {
-        name = "Soft Red",
-        dark  = lcd.RGB(107, 56, 59),
-        mild  = lcd.RGB(164, 93, 96),
-        light = lcd.RGB(255, 229, 229),
-    },
-    {
-        name = "Soft Rose",
-        dark  = lcd.RGB(101, 69, 74),
-        mild  = lcd.RGB(164, 120, 126),
-        light = lcd.RGB(243, 226, 228),
-    },
-    {
-        name = "Soft Teal",
-        dark  = lcd.RGB(52, 86, 83),
-        mild  = lcd.RGB(96, 133, 128),
-        light = lcd.RGB(223, 239, 236),
-    },
-    {
-        name = "Soft Yellow",
-        dark  = lcd.RGB(102, 90, 36),
-        mild  = lcd.RGB(154, 135, 61),
-        light = lcd.RGB(255, 244, 199),
-    },
-}
-
+--- COLOR SELECTOR
 local COLOR_NAMES = {}
 
-for i, dashboard_colors in ipairs(DASHBOARD_COLORS) do
+for i, dashboard_colors in ipairs(constants.DASHBOARD_COLORS) do
     COLOR_NAMES[i] = dashboard_colors.name
 end
 
@@ -148,9 +50,9 @@ local options = {
 }
 
 local active_colors = {
-    dark  = DASHBOARD_COLORS[1].dark,
-    mild  = DASHBOARD_COLORS[1].mild,
-    light = DASHBOARD_COLORS[1].light,
+    dark  = constants.DASHBOARD_COLORS[1].dark,
+    mild  = constants.DASHBOARD_COLORS[1].mild,
+    light = constants.DASHBOARD_COLORS[1].light,
     status_green = lcd.RGB(23, 107, 58),
     status_yellow = lcd.RGB(163, 149, 0),
     status_orange = lcd.RGB(173, 87, 0),
@@ -192,8 +94,8 @@ local function refreshValues(widget)
     widget.maxBecTemp = lib_util.getMaxValue(widget.maxBecTemp, widget.tlmBecTemp)
     widget.cellCount = lib_util.getCellCount(widget.maxEscVoltage)
 
-    widget.tlmBatteryPack = BATTERY_CAPACITIES[widget.options.BattCapacity]
-    widget.tlmAlarmPercentage = ALARM_CAP_PERCENTAGES[widget.options.CapacityAlarmPercentage]
+    widget.tlmBatteryPack = constants.BATTERY_CAPACITIES[widget.options.BattCapacity]
+    widget.tlmAlarmPercentage = constants.ALARM_CAP_PERCENTAGES[widget.options.CapacityAlarmPercentage]
 
 end
 
@@ -247,7 +149,7 @@ end
 ---
 ---
 local function refreshAll(widget)
-    local colors = DASHBOARD_COLORS[widget.options.DashboardColors]
+    local colors = constants.DASHBOARD_COLORS[widget.options.DashboardColors]
     active_colors.light = colors.light
     active_colors.mild = colors.mild
     active_colors.dark = colors.dark
@@ -380,7 +282,7 @@ end
 ------------------------------------------------
 
 return {
-    name = WIDGET_NAME,
+    name = constants.WIDGET_NAME,
     options = options,
     create = create,
     update = update,
