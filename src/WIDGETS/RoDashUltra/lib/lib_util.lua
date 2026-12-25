@@ -95,6 +95,84 @@ function UTILS.getTxBatteryColor(par)
 end
 
 ---
+--- Expected parameters:
+--- {
+---     rqly,
+---     colors  {
+---                 status_green,
+---                 status_yellow,
+---                 status_orange,
+---                 status_red
+---             }
+--- }
+---
+function UTILS.getRqlyColor(par)
+    if par.rqly == nil then
+        return par.colors.status_red
+    elseif par.rqly >= 80 then
+        return par.colors.status_green
+    elseif par.rqly >= 60 then
+        return par.colors.status_yellow
+    elseif par.rqly >= 45 then
+        return par.colors.status_orange
+    else
+        return par.colors.status_red
+    end
+end
+
+---
+--- Expected parameters:
+--- {
+---     rss,
+---     colors  {
+---                 status_green,
+---                 status_yellow,
+---                 status_orange,
+---                 status_red
+---             }
+--- }
+---
+function UTILS.getRssColor(par)
+    if par.rss == nil or par.rss == 0 then
+        return par.colors.status_red
+    elseif par.rss >= -98 then
+        return par.colors.status_green
+    elseif par.rss >= -103 then
+        return par.colors.status_yellow
+    elseif par.rss >= -108 then
+        return par.colors.status_orange
+    else
+        return par.colors.status_red
+    end
+end
+
+---
+--- Expected parameters:
+--- {
+---     rsnr,
+---     colors  {
+---                 status_green,
+---                 status_yellow,
+---                 status_orange,
+---                 status_red
+---             }
+--- }
+---
+function UTILS.getRsnrColor(par)
+    if par.rsnr == nil then
+        return par.colors.status_red
+    elseif par.rsnr >= 6 then
+        return par.colors.status_green
+    elseif par.rsnr >= 2 then
+        return par.colors.status_yellow
+    elseif par.rsnr >= 1 then
+        return par.colors.status_orange
+    else
+        return par.colors.status_red
+    end
+end
+
+---
 ---
 ---
 function UTILS.getFieldId(source)

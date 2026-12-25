@@ -14,6 +14,7 @@ local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
 
 --- SCREENS
 local fly_screen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")()
+local signal_screen = loadScript("/WIDGETS/RoDashUltra/screen/signal_screen.lua")()
 local max_value_screen = loadScript("/WIDGETS/RoDashUltra/screen/max_value_screen.lua")()
 
 --- CONTROLS
@@ -123,6 +124,7 @@ local function resetAfterReconnect(widget)
 
         fly_screen.reset()
         max_value_screen.reset()
+        signal_screen.reset()
     end
 
     --if widget.tlmRqly == 0 and widget.tlmRqlyLast ~= 0 then
@@ -168,7 +170,8 @@ local function refreshAll(widget)
     refreshValues(widget)               -- Telemetry
     resetAfterReconnect(widget)         -- Reset values if necessary
     fly_screen.refresh(widget)          -- Component refresh of fly screen
-    max_value_screen.refresh(widget)     -- Component refresh of overview screen
+    max_value_screen.refresh(widget)    -- Component refresh of max value screen
+    signal_screen.refresh(widget)       -- Component refresh of active radio signal screen
 
     button_controller.update(widget, widget.tlmButtonEnter) -- Button / screen controller
 
@@ -263,8 +266,16 @@ local function create(zone, options)
         colors = active_colors
     })
 
+    signal_screen.create({
+        screen_width = zone.w,
+        screen_height = zone.h,
+        column_count = 2,
+        row_count = 4,
+        colors = active_colors
+    })
+
     button_controller.init()
-    screen_controller.init(2)
+    screen_controller.init(3)   -- 3 screens!
 
     button_controller.setAction(function(widget)
         screen_controller.next()
@@ -309,6 +320,8 @@ local function refresh(widget, event, touchState)
     if currentScreen == 1 then
         fly_screen.draw(widget)
     elseif currentScreen == 2 then
+        signal_screen.draw(widget)
+    elseif currentScreen == 3 then
         max_value_screen.draw(widget)
     end
 

@@ -174,14 +174,14 @@ end
 ---
 ---
 function MAX_VALUE_SCREEN.reset()
-    -- todo
+    -- nothing needed
 end
 
 ---
 ---
 ---
 function MAX_VALUE_SCREEN.refresh(widget)
-    -- todo
+    -- nothing needed
 end
 
 ---
