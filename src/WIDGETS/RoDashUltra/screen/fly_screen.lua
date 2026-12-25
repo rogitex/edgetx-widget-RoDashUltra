@@ -112,7 +112,7 @@ local function drawBody(widget)
         row_merge = 1,
         column_merge = 2,
         text_color = colors.light,
-        background_color = lib_util.getCellCount(widget.tlmEscVoltage) == 0 and colors.status_red or colors.dark
+        background_color = (widget.cellCount == 0) and colors.status_red or colors.dark
     })
 
     -- BEC TEMP
