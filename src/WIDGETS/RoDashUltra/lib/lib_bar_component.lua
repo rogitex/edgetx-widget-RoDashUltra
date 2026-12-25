@@ -177,22 +177,19 @@ function BAR_COMPONENTS.drawBar(par)
                 par.background_color)
     end
 
-    local threshold = widget.tlmBatteryPack - ((widget.tlmAlarmPercentage / 100) * widget.tlmBatteryPack)
-    local textColor = (threshold > widget.tlmCapacity and par.border_color or RED)
-
     -- PERCENTAGE TEXT
     lcd.drawText(
             barX + 5,
             barY + 1,
             string.format(CAPACITY_PERCENTAGE_FORMAT, availablePercentage),
-            DBLSIZE + textColor)
+            DBLSIZE + par.border_color)
 
     -- USED CAPACITY TEXT
     lcd.drawText(
             barX + 100,
             barY + 1,
             string.format(USED_CAPACITY_FORMAT, widget.tlmCapacity),
-            DBLSIZE + textColor)
+            DBLSIZE + par.border_color)
 
     -- BATTERY PACK TEXT
     local batteryPack = string.format(BATTERY_PACK_FORMAT, widget.cellCount, widget.tlmBatteryPack)
@@ -202,7 +199,7 @@ function BAR_COMPONENTS.drawBar(par)
             xText,
             barY + 1,
             batteryPack,
-            DBLSIZE + (widget.cellCount ~= 0 and par.border_color or RED))
+            DBLSIZE + par.border_color)
 
 end
 
