@@ -44,8 +44,8 @@ local options = {
     { "Tlm2Rss" , SOURCE, DEFAULT_SOURCE },
     { "TlmPid" , SOURCE, DEFAULT_SOURCE },
     { "TlmRte" , SOURCE, DEFAULT_SOURCE },
-    { "BattCapacity", CHOICE, 1, BATTERY_CAPACITIES },
-    { "CapacityAlarmPercentage", CHOICE, 4, ALARM_CAP_PERCENTAGES},
+    { "BattCapacity", CHOICE, 1, constants.BATTERY_CAPACITIES },
+    { "CapacityAlarmPercentage", CHOICE, 4, constants.ALARM_CAP_PERCENTAGES},
     { "DashboardColors", CHOICE, 1, COLOR_NAMES}
 }
 
