@@ -14,7 +14,7 @@ local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
 
 --- SCREENS
 local fly_screen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")()
-local overview_screen = loadScript("/WIDGETS/RoDashUltra/screen/overview_screen.lua")()
+local max_value_screen = loadScript("/WIDGETS/RoDashUltra/screen/max_value_screen.lua")()
 
 --- CONTROLS
 local button_controller = loadScript("/WIDGETS/RoDashUltra/control/button.lua")()
@@ -122,7 +122,7 @@ local function resetAfterReconnect(widget)
     --widget.maxValueWindowEnabled = 0
 
         fly_screen.reset()
-        overview_screen.reset()
+        max_value_screen.reset()
     end
 
     --if widget.tlmRqly == 0 and widget.tlmRqlyLast ~= 0 then
@@ -168,7 +168,7 @@ local function refreshAll(widget)
     refreshValues(widget)               -- Telemetry
     resetAfterReconnect(widget)         -- Reset values if necessary
     fly_screen.refresh(widget)          -- Component refresh of fly screen
-    overview_screen.refresh(widget)     -- Component refresh of overview screen
+    max_value_screen.refresh(widget)     -- Component refresh of overview screen
 
     button_controller.update(widget, widget.tlmButtonEnter) -- Button / screen controller
 
@@ -255,7 +255,7 @@ local function create(zone, options)
         colors = active_colors
     })
 
-    overview_screen.create({
+    max_value_screen.create({
         screen_width = zone.w,
         screen_height = zone.h,
         column_count = 3,
@@ -309,7 +309,7 @@ local function refresh(widget, event, touchState)
     if currentScreen == 1 then
         fly_screen.draw(widget)
     elseif currentScreen == 2 then
-        overview_screen.draw(widget)
+        max_value_screen.draw(widget)
     end
 
 end

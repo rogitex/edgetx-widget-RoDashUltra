@@ -1,4 +1,4 @@
-local OVERVIEW_SCREEN = {}
+local MAX_VALUE_SCREEN = {}
 
 --- LIBRARY'S
 local constants = loadScript("/WIDGETS/RoDashUltra/constants.lua")()
@@ -26,12 +26,12 @@ end
 ---
 local function drawHeader(widget)
 
-    -- Model name
+    -- Title
     lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 1),
         row_merge = 0.7,
         column_merge = 3,
-        value = "OVERVIEW",
+        value = "MAX. TELEMETRY VALUES",
         text_color = colors.light,
         background_color = colors.mild
     })
@@ -158,7 +158,7 @@ end
 ---
 ---
 ---
-function OVERVIEW_SCREEN.draw(widget)
+function MAX_VALUE_SCREEN.draw(widget)
     -- Draw backgroud
     drawBackground(widget)
 
@@ -173,14 +173,14 @@ end
 ---
 ---
 ---
-function OVERVIEW_SCREEN.reset()
+function MAX_VALUE_SCREEN.reset()
     -- todo
 end
 
 ---
 ---
 ---
-function OVERVIEW_SCREEN.refresh(widget)
+function MAX_VALUE_SCREEN.refresh(widget)
     -- todo
 end
 
@@ -203,7 +203,7 @@ end
 ---                 status_red      -- status error
 ---             }
 ---
-function OVERVIEW_SCREEN.create(par)
+function MAX_VALUE_SCREEN.create(par)
 
     colors = par.colors
 
@@ -216,4 +216,4 @@ function OVERVIEW_SCREEN.create(par)
 
 end
 
-return OVERVIEW_SCREEN
+return MAX_VALUE_SCREEN
