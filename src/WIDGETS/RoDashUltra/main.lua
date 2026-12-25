@@ -57,10 +57,10 @@ local active_colors = {
     dark  = constants.DASHBOARD_COLORS[1].dark,
     mild  = constants.DASHBOARD_COLORS[1].mild,
     light = constants.DASHBOARD_COLORS[1].light,
-    status_green = lcd.RGB(23, 107, 58),
-    status_yellow = lcd.RGB(163, 149, 0),
-    status_orange = lcd.RGB(173, 87, 0),
-    status_red = lcd.RGB(139, 30, 30)
+    status_green = lcd.RGB(35, 135, 75),
+    status_yellow = lcd.RGB(190, 173, 15),
+    status_orange = lcd.RGB(200, 105, 12),
+    status_red = lcd.RGB(170, 45, 45)
 }
 
 ---

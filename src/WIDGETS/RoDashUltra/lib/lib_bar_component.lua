@@ -22,13 +22,13 @@ local bar_settings = {
 ---
 local function getBarColor(percentage)
     if percentage < 15 then
-        return lcd.RGB(139, 30, 30)
+        return lcd.RGB(170, 45, 45)
     elseif percentage < 30 then
-        return lcd.RGB(173, 87, 0)
+        return lcd.RGB(200, 105, 12)
     elseif percentage < 45 then
-        return lcd.RGB(163, 149, 0)
+        return lcd.RGB(190, 173, 15)
     else
-        return lcd.RGB(23, 107, 58)
+        return lcd.RGB(35, 135, 75)
     end
 end
 
