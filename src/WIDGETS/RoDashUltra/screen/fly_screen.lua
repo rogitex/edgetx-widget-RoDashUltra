@@ -1,7 +1,6 @@
 local FLY_SCREEN = {}
 
 --- LIBRARY'S
-local constants = loadScript("/WIDGETS/RoDashUltra/constants.lua")()
 local lib_raster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")()
 local lib_textview = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")()
 local lib_bar = loadScript("/WIDGETS/RoDashUltra/lib/lib_bar_component.lua")()
@@ -9,7 +8,6 @@ local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
 
 local colors = {}
 
---------------
 
 ---
 --- Draw background
@@ -140,7 +138,7 @@ local function drawBody(widget)
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(4, 1),
         label = "ESC CURRENT",
-        value = string.format("%.2f A", widget.tlmEscCurrent),
+        value = string.format("%.1f A", widget.tlmEscCurrent),
         row_merge = 1,
         column_merge = 2,
         text_color = colors.light,
@@ -161,22 +159,12 @@ local function drawBody(widget)
     end
 
     lib_textview.labelValueView({
-        raster = lib_raster.getPosition(4, 5),
+        raster = lib_raster.getPosition(4, 6),
         label = "PID / RTE",
         value = string.format("%d / %d", widget.tlmPid, widget.tlmRte),
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = colors.dark
-    })
-
-    -- Show timer
-    lib_textview.textBoldView({
-        raster = lib_raster.getPosition(4, 6),
-        row_merge = 1,
-        column_merge = 1,
-        value = constants.VERSION,
-        text_color = colors.mild,
         background_color = colors.dark
     })
 

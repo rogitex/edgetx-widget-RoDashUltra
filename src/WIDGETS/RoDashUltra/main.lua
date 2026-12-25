@@ -17,8 +17,8 @@ local fly_screen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")()
 local overview_screen = loadScript("/WIDGETS/RoDashUltra/screen/overview_screen.lua")()
 
 --- CONTROLS
---local button_controller = loadScript("/WIDGETS/RoDashUltra/control/button.lua")()
---local screen_controller = loadScript("/WIDGETS/RoDashUltra/control/screen.lua")()
+local button_controller = loadScript("/WIDGETS/RoDashUltra/control/button.lua")()
+local screen_controller = loadScript("/WIDGETS/RoDashUltra/control/screen.lua")()
 
 --- TELEMETRY ID'S
 local TLM_TIMER_ID = getFieldInfo("timer1").id
@@ -170,6 +170,8 @@ local function refreshAll(widget)
     fly_screen.refresh(widget)          -- Component refresh of fly screen
     overview_screen.refresh(widget)     -- Component refresh of overview screen
 
+    button_controller.update(widget, widget.tlmButtonEnter) -- Button / screen controller
+
 end
 
 -----------------------------------------------
@@ -261,6 +263,13 @@ local function create(zone, options)
         colors = active_colors
     })
 
+    button_controller.init()
+    screen_controller.init(2)
+
+    button_controller.setAction(function(widget)
+        screen_controller.next()
+    end)
+
     -- re-init telemetry ID's
     init(widget)
 
@@ -296,7 +305,12 @@ local function refresh(widget, event, touchState)
     refreshAll(widget)
 
     -- Screen refresh
-    fly_screen.draw(widget)
+    local currentScreen = screen_controller.getCurrent()
+    if currentScreen == 1 then
+        fly_screen.draw(widget)
+    elseif currentScreen == 2 then
+        overview_screen.draw(widget)
+    end
 
 end
 ------------------------------------------------

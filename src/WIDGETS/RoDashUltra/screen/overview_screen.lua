@@ -1,6 +1,7 @@
 local OVERVIEW_SCREEN = {}
 
 --- LIBRARY'S
+local constants = loadScript("/WIDGETS/RoDashUltra/constants.lua")()
 local lib_raster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")()
 local lib_textview = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")()
 
@@ -83,7 +84,7 @@ local function drawBody(widget)
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = colors.mild
+        background_color = colors.dark
     })
 
     -- MAX ESC CURRENT
@@ -94,7 +95,7 @@ local function drawBody(widget)
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = colors.mild
+        background_color = colors.dark
     })
 
     -- MAX ESC TEMP
@@ -105,7 +106,7 @@ local function drawBody(widget)
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = colors.mild
+        background_color = colors.dark
     })
 
     -- MAX BEC VOLTAGE
@@ -138,6 +139,17 @@ local function drawBody(widget)
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
+        background_color = colors.dark
+    })
+
+    -- MAX BEC TEMP
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(5, 1),
+        label = "WIDGET VERSION",
+        value = constants.VERSION,
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.mild,
         background_color = colors.dark
     })
 
