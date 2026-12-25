@@ -164,7 +164,7 @@ local function drawBody(widget)
     end
 
     lib_textview.labelValueView({
-        raster = lib_raster.getPosition(4, 6),
+        raster = lib_raster.getPosition(4, 5),
         label = "PID / RTE",
         value = string.format("%d / %d", widget.tlmPid, widget.tlmRte),
         row_merge = 1,
@@ -173,6 +173,15 @@ local function drawBody(widget)
         background_color = colors.dark
     })
 
+    -- Show timer
+    lib_textview.textBoldView({
+        raster = lib_raster.getPosition(4, 6),
+        row_merge = 1,
+        column_merge = 1,
+        value = "v0.0.1",
+        text_color = colors.mild,
+        background_color = colors.dark
+    })
 
     -- BATTERY BAR
     lib_bar.drawBar({
