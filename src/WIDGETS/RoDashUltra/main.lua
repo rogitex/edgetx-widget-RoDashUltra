@@ -21,11 +21,6 @@ local max_value_screen = loadScript("/WIDGETS/RoDashUltra/screen/max_value_scree
 local button_controller = loadScript("/WIDGETS/RoDashUltra/control/button.lua")()
 local screen_controller = loadScript("/WIDGETS/RoDashUltra/control/screen.lua")()
 
---- TELEMETRY ID'S
-local TLM_TIMER_ID = getFieldInfo("timer1").id
-local TLM_TX_VOLT_ID = getFieldInfo("tx-voltage").id
-local TLM_BUTTON_ENTER_ID = getFieldInfo("SW6").id
-
 --- COLOR SELECTOR
 local COLOR_NAMES = {}
 
@@ -43,12 +38,6 @@ local options = {
     { "TlmBecVoltage" , SOURCE, DEFAULT_SOURCE },
     { "TlmBecCurrent" , SOURCE, DEFAULT_SOURCE },
     { "TlmBecTemp" , SOURCE, DEFAULT_SOURCE },
-    { "TlmRqly" , SOURCE, DEFAULT_SOURCE },
-    { "TlmRsnr" , SOURCE, DEFAULT_SOURCE },
-    { "Tlm1Rss" , SOURCE, DEFAULT_SOURCE },
-    { "Tlm2Rss" , SOURCE, DEFAULT_SOURCE },
-    { "TlmPid" , SOURCE, DEFAULT_SOURCE },
-    { "TlmRte" , SOURCE, DEFAULT_SOURCE },
     { "BattCapacity", CHOICE, 1, constants.BATTERY_CAPACITIES },
     { "CapacityAlarmPercentage", CHOICE, 4, constants.ALARM_CAP_PERCENTAGES},
     { "DashboardColors", CHOICE, 1, COLOR_NAMES}
@@ -65,14 +54,54 @@ local active_colors = {
 }
 
 ---
+--- Load all missing telemetry ID's
 ---
+local function readTelemetryIds(widget)
+    widget.tlmTimerId = widget.tlmTimerId or (getFieldInfo("timer1") and getFieldInfo("timer1").id)
+    widget.tlmTxVoltageId = widget.tlmTxVoltageId or (getFieldInfo("tx-voltage") and getFieldInfo("tx-voltage").id)
+    widget.tlmButtonEnterId = widget.tlmButtonEnterId or (getFieldInfo("SW6") and getFieldInfo("SW6").id)
+    widget.tlmRqlyId = widget.tlmRqlyId or (getFieldInfo("RQly") and getFieldInfo("RQly").id)
+    widget.tlmRqlyMaxId = widget.tlmRqlyMaxId or (getFieldInfo("RQly+") and getFieldInfo("RQly+").id)
+    widget.tlmRqlyMinId = widget.tlmRqlyMinId or (getFieldInfo("RQly-") and getFieldInfo("RQly-").id)
+    widget.tlm1RssId = widget.tlm1RssId or (getFieldInfo("1RSS") and getFieldInfo("1RSS").id)
+    widget.tlm1RssMaxId = widget.tlm1RssMaxId or (getFieldInfo("1RSS+") and getFieldInfo("1RSS+").id)
+    widget.tlm1RssMinId = widget.tlm1RssMinId or (getFieldInfo("1RSS-") and getFieldInfo("1RSS-").id)
+    widget.tlm2RssId = widget.tlm2RssId or (getFieldInfo("2RSS") and getFieldInfo("2RSS").id)
+    widget.tlm2RssMaxId = widget.tlm2RssMaxId or (getFieldInfo("2RSS+") and getFieldInfo("2RSS+").id)
+    widget.tlm2RssMinId = widget.tlm2RssMinId or (getFieldInfo("2RSS-") and getFieldInfo("2RSS-").id)
+    widget.tlmRsnrId = widget.tlmRsnrId or (getFieldInfo("RSNR") and getFieldInfo("RSNR").id)
+    widget.tlmRsnrMaxId = widget.tlmRsnrMaxId or (getFieldInfo("RSNR+") and getFieldInfo("RSNR+").id)
+    widget.tlmRsnrMinId = widget.tlmRsnrMinId or (getFieldInfo("RSNR-") and getFieldInfo("RSNR-").id)
+    widget.tlmPidId = widget.tlmPidId or (getFieldInfo("PID#") and getFieldInfo("PID#").id)
+    widget.tlmRteId = widget.tlmRteId or (getFieldInfo("RTE#") and getFieldInfo("RTE#").id)
+
+end
+
+---
+--- Refresh telemetry values
 ---
 local function refreshValues(widget)
+    -- Read missing parameter id's
+    readTelemetryIds(widget)
 
     -- static telemetry values
-    widget.tlmTimer = getValue(TLM_TIMER_ID)
-    widget.tlmTxVoltage = getValue(TLM_TX_VOLT_ID)
-    widget.tlmButtonEnter = getValue(TLM_BUTTON_ENTER_ID)
+    widget.tlmTimer = widget.tlmTimerId and getValue(widget.tlmTimerId)
+    widget.tlmTxVoltage = widget.tlmTxVoltageId and getValue(widget.tlmTxVoltageId)
+    widget.tlmButtonEnter = widget.tlmButtonEnterId and getValue(widget.tlmButtonEnterId)
+    widget.tlmPid = widget.tlmPidId and getValue(widget.tlmPidId)
+    widget.tlmRte = widget.tlmRteId and getValue(widget.tlmRteId)
+    widget.tlmRqly = widget.tlmRqlyId and getValue(widget.tlmRqlyId)
+    widget.tlmRqlyMax = widget.tlmRqlyMaxId and getValue(widget.tlmRqlyMaxId)
+    widget.tlmRqlyMin = widget.tlmRqlyMinId and getValue(widget.tlmRqlyMinId)
+    widget.tlmRsnr = widget.tlmRsnrId and getValue(widget.tlmRsnrId)
+    widget.tlmRsnrMax = widget.tlmRsnrMaxId and getValue(widget.tlmRsnrMaxId)
+    widget.tlmRsnrMin = widget.tlmRsnrMinId and getValue(widget.tlmRsnrMinId)
+    widget.tlm1Rss = widget.tlm1RssId and getValue(widget.tlm1RssId)
+    widget.tlm1RssMax = widget.tlm1RssMaxId and getValue(widget.tlm1RssMaxId)
+    widget.tlm1RssMin = widget.tlm1RssMinId and getValue(widget.tlm1RssMinId)
+    widget.tlm2Rss = widget.tlm2RssId and getValue(widget.tlm2RssId)
+    widget.tlm2RssMax = widget.tlm2RssMaxId and getValue(widget.tlm2RssMaxId)
+    widget.tlm2RssMin = widget.tlm2RssMinId and getValue(widget.tlm2RssMinId)
 
     -- Telemetry option values
     widget.tlmHeadSpeed = widget.options.TlmHeadSpeed > 0 and getValue(widget.tlmHeadSpeedId) or 0
@@ -83,14 +112,8 @@ local function refreshValues(widget)
     widget.tlmBecVoltage = widget.options.TlmBecVoltage > 0 and getValue(widget.tlmBecVoltageId) or nil
     widget.tlmBecCurrent = widget.options.TlmBecCurrent > 0 and getValue(widget.tlmBecCurrentId) or nil
     widget.tlmBecTemp = widget.options.TlmBecTemp > 0 and getValue(widget.tlmBecTempId) or nil
-    widget.tlmRqly = widget.options.TlmRqly > 0 and getValue(widget.tlmRqlyId) or 0
-    widget.tlmRsnr = widget.options.TlmRsnr > 0 and getValue(widget.tlmRsnrId) or 0
-    widget.tlm1Rss = widget.options.Tlm1Rss > 0 and getValue(widget.tlm1RssId) or 0
-    widget.tlm2Rss = widget.options.Tlm2Rss > 0 and getValue(widget.tlm2RssId) or 0
-    widget.tlmPid = widget.options.TlmPid > 0 and getValue(widget.tlmPidId) or 0
-    widget.tlmRte = widget.options.TlmRte > 0 and getValue(widget.tlmRteId) or 0
 
-    ---- Calculate max values
+    -- Calculate max values
     widget.maxPower = lib_util.getMaxValue(widget.maxPower, widget.tlmEscVoltage * widget.tlmEscCurrent)
     widget.maxHeadspeed = lib_util.getMaxValue(widget.maxHeadspeed, widget.tlmHeadSpeed)
     widget.maxEscVoltage = lib_util.getMaxValue(widget.maxEscVoltage, widget.tlmEscVoltage)
@@ -110,6 +133,12 @@ end
 ---
 ---
 local function resetAfterReconnect(widget)
+
+    -- Skip when missing Rqly signal
+    if widget.tlmRqly == nil then
+        return
+    end
+
     if widget.tlmRqly > 0 and widget.tlmRqlyLast == 0 then
         widget.maxHeadspeed = 0
         widget.maxEscVoltage = 0
@@ -140,7 +169,7 @@ end
 ---
 local function init(widget)
 
-    -- init telemetry ID's
+    -- Init configurable telemetry ID's
     widget.tlmHeadSpeedId = lib_util.getFieldId(widget.options.TlmHeadSpeed)
     widget.tlmCapacityId = lib_util.getFieldId(widget.options.TlmCapacity)
     widget.tlmEscVoltageId = lib_util.getFieldId(widget.options.TlmEscVoltage)
@@ -149,12 +178,6 @@ local function init(widget)
     widget.tlmBecVoltageId = lib_util.getFieldId(widget.options.TlmBecVoltage)
     widget.tlmBecCurrentId = lib_util.getFieldId(widget.options.TlmBecCurrent)
     widget.tlmBecTempId = lib_util.getFieldId(widget.options.TlmBecTemp)
-    widget.tlmRqlyId = lib_util.getFieldId(widget.options.TlmRqly)
-    widget.tlmRsnrId = lib_util.getFieldId(widget.options.TlmRsnr)
-    widget.tlm1RssId = lib_util.getFieldId(widget.options.Tlm1Rss)
-    widget.tlm2RssId = lib_util.getFieldId(widget.options.Tlm2Rss)
-    widget.tlmPidId = lib_util.getFieldId(widget.options.TlmPid)
-    widget.tlmRteId = lib_util.getFieldId(widget.options.TlmRte)
 
 end
 
@@ -197,9 +220,24 @@ local function create(zone, options)
         -- Static telemetry values
         tlmTimer = 0,
         tlmTxVoltage = 0,
-        tlmBatteryPack = 0,      -- 5000 or 3300 etc...
-        tlmAlarmPercentage = 0,  -- 40% or 35% etc..
-        tlmButtonEnter = 0,      -- Toggle switch SW6
+        tlmBatteryPack = 0, -- 5000 or 3300 etc...
+        tlmAlarmPercentage = 0, -- 40% or 35% etc..
+        tlmButtonEnter = 0, -- Toggle switch SW6
+
+        tlmPid = nil,
+        tlmRte = nil,
+        tlmRqly = nil,
+        tlmRqlyMax = nil,
+        tlmRqlyMin = nil,
+        tlmRsnr = nil,
+        tlmRsnrMax = nil,
+        tlmRsnrMin = nil,
+        tlm1Rss = nil,
+        tlm1RssMax = nil,
+        tlm1RssMin = nil,
+        tlm2Rss = nil,
+        tlm2RssMax = nil,
+        tlm2RssMin = nil,
 
         -- Telemetry values
         tlmHeadSpeed = 0,
@@ -210,12 +248,6 @@ local function create(zone, options)
         tlmBecVoltage = nil,
         tlmBecCurrent = nil,
         tlmBecTemp = nil,
-        tlmRqly = 0,
-        tlmRsnr = 0,
-        tlm1Rss = 0,
-        tlm2Rss = 0,
-        tlmPid = nil,
-        tlmRte = nil,
 
         -- Telemetry ID's
         tlmHeadSpeedId = nil,
@@ -227,11 +259,22 @@ local function create(zone, options)
         tlmBecCurrentId = nil,
         tlmBecTempId = nil,
         tlmRqlyId = nil,
+        tlmRqlyMinId = nil,
+        tlmRqlyMaxId = nil,
         tlmRsnrId = nil,
+        tlmRsnrMinId = nil,
+        tlmRsnrMaxId = nil,
         tlm1RssId = nil,
+        tlm1RssMinId = nil,
+        tlm1RssMaxId = nil,
         tlm2RssId = nil,
+        tlm2RssMinId = nil,
+        tlm2RssMaxId = nil,
         tlmPidId = nil,
         tlmRteId = nil,
+        tlmTimerId = nil,
+        tlmTxVoltageId = nil,
+        tlmButtonEnterId = nil,
 
         -- Calculate max values
         maxHeadspeed = 0,
@@ -269,8 +312,8 @@ local function create(zone, options)
     signal_screen.create({
         screen_width = zone.w,
         screen_height = zone.h,
-        column_count = 2,
-        row_count = 4,
+        column_count = 3,
+        row_count = 5,
         colors = active_colors
     })
 

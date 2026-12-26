@@ -28,8 +28,8 @@ local function drawHeader(widget)
     -- Title
     lib_textview.textBoldView({
         raster = lib_raster.getPosition(1, 1),
-        row_merge = 0.55,
-        column_merge = 2,
+        row_merge = 0.7,
+        column_merge = 3,
         value = "RADIO SIGNAL ANALYZER",
         text_color = colors.light,
         background_color = colors.mild
@@ -42,60 +42,172 @@ end
 ---
 local function drawBody(widget)
 
-    -- Active RQLY signal
+    -- RQLY signal
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(2, 1),
-        label = "ACTIVE RQLY",
-        value = string.format("%d %%", widget.tlmRqly),
+        label = "ACTUAL RQLY",
+        value = widget.tlmRqly and string.format("%d %%", widget.tlmRqly) or "-",
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = lib_util.getRqlyColor({
+        background_color = widget.tlmRqly and lib_util.getRqlyColor({
                 rqly = widget.tlmRqly,
                 colors = colors
-            })
+            }) or colors.dark
     })
 
-    -- Active RSNR signal
+    -- RQLY+ signal
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(2, 2),
-        label = "ACTIVE RSNR",
-        value = string.format("%d db", widget.tlmRsnr),
+        label = "RQLY MAX",
+        value = widget.tlmRqlyMax and string.format("%d %%", widget.tlmRqlyMax) or "-",
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = lib_util.getRsnrColor({
-            rsnr = widget.tlmRsnr,
+        background_color = widget.tlmRqlyMax and lib_util.getRqlyColor({
+            rqly = widget.tlmRqlyMax,
             colors = colors
-        })
+        }) or colors.dark
     })
 
-    -- Active 1RSS signal
+    -- RQLY- signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(2, 3),
+        label = "RQLY MIN",
+        value = widget.tlmRqlyMin and string.format("%d %%", widget.tlmRqlyMin) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlmRqlyMin and lib_util.getRqlyColor({
+            rqly = widget.tlmRqlyMin,
+            colors = colors
+        }) or colors.dark
+    })
+
+    -- RSNR signal
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(3, 1),
-        label = "ACTIVE 1RSS",
-        value = string.format("%d dBm", widget.tlm1Rss),
+        label = "ACTUAL RSNR",
+        value = widget.tlmRsnr and string.format("%d db", widget.tlmRsnr) or "-",
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = lib_util.getRssColor({
-            rss = widget.tlm1Rss,
+        background_color = widget.tlmRsnr and lib_util.getRsnrColor({
+            rsnr = widget.tlmRsnr,
             colors = colors
-        })
+        }) or colors.dark
     })
 
-    -- Active 2RSS signal
+    -- RSNR+ signal
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(3, 2),
-        label = "ACTIVE 2RSS",
-        value = string.format("%d dBm", widget.tlm2Rss),
+        label = "RSNR MAX",
+        value = widget.tlmRsnrMax and string.format("%d db", widget.tlmRsnrMax) or "-",
         row_merge = 1,
         column_merge = 1,
         text_color = colors.light,
-        background_color = lib_util.getRssColor({
+        background_color = widget.tlmRsnrMax and lib_util.getRsnrColor({
+            rsnr = widget.tlmRsnrMax,
+            colors = colors
+        }) or colors.dark
+    })
+
+    -- RSNR- signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(3, 3),
+        label = "RSNR MIN",
+        value = widget.tlmRsnrMin and string.format("%d db", widget.tlmRsnrMin) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlmRsnrMin and lib_util.getRsnrColor({
+            rsnr = widget.tlmRsnrMin,
+            colors = colors
+        }) or colors.dark
+    })
+
+    -- 1RSS signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(4, 1),
+        label = "ACTUAL 1RSS",
+        value = widget.tlm1Rss and string.format("%d dBm", widget.tlm1Rss) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlm1Rss and lib_util.getRssColor({
+            rss = widget.tlm1Rss,
+            colors = colors
+        }) or colors.dark
+    })
+
+    -- 1RSS+ signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(4, 2),
+        label = "1RSS MAX",
+        value = widget.tlm1RssMax and string.format("%d dBm", widget.tlm1RssMax) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlm1RssMax and lib_util.getRssColor({
+            rss = widget.tlm1RssMax,
+            colors = colors
+        }) or colors.dark
+    })
+
+    -- 1RSS- signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(4, 3),
+        label = "1RSS MIN",
+        value = widget.tlm1RssMin and string.format("%d dBm", widget.tlm1RssMin) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlm1RssMin and lib_util.getRssColor({
+            rss = widget.tlm1RssMin,
+            colors = colors
+        }) or colors.dark
+    })
+
+    -- 2RSS signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(5, 1),
+        label = "ACTUAL 2RSS",
+        value = widget.tlm2Rss and string.format("%d dBm", widget.tlm2Rss) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlm2Rss and lib_util.getRssColor({
             rss = widget.tlm2Rss,
             colors = colors
-        })
+        }) or colors.dark
+    })
+
+    -- 2RSS+ signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(5, 2),
+        label = "2RSS MAX",
+        value = widget.tlm2RssMax and string.format("%d dBm", widget.tlm2RssMax) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlm2RssMax and lib_util.getRssColor({
+            rss = widget.tlm2RssMax,
+            colors = colors
+        }) or colors.dark
+    })
+
+    -- 2RSS- signal
+    lib_textview.labelValueView({
+        raster = lib_raster.getPosition(5, 3),
+        label = "2RSS MIN",
+        value = widget.tlm1RssMin and string.format("%d dBm", widget.tlm2RssMin) or "-",
+        row_merge = 1,
+        column_merge = 1,
+        text_color = colors.light,
+        background_color = widget.tlm2RssMin and lib_util.getRssColor({
+            rss = widget.tlm2RssMin,
+            colors = colors
+        }) or colors.dark
     })
 
 end

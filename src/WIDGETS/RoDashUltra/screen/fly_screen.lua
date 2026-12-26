@@ -158,15 +158,29 @@ local function drawBody(widget)
         })
     end
 
-    lib_textview.labelValueView({
-        raster = lib_raster.getPosition(4, 6),
-        label = "PID / RTE",
-        value = string.format("%d / %d", widget.tlmPid, widget.tlmRte),
-        row_merge = 1,
-        column_merge = 1,
-        text_color = colors.light,
-        background_color = colors.dark
-    })
+    if widget.tlmPid ~= nil then
+        lib_textview.labelValueView({
+            raster = lib_raster.getPosition(4, 5),
+            label = "PID",
+            value = widget.tlmPid > 0 and string.format("%d", widget.tlmPid) or "-",
+            row_merge = 1,
+            column_merge = 1,
+            text_color = colors.light,
+            background_color = colors.dark
+        })
+    end
+
+    if widget.tlmRte ~= nil then
+        lib_textview.labelValueView({
+            raster = lib_raster.getPosition(4, 6),
+            label = "RTE",
+            value = widget.tlmRte > 0 and string.format("%d", widget.tlmRte) or "-",
+            row_merge = 1,
+            column_merge = 1,
+            text_color = colors.light,
+            background_color = colors.dark
+        })
+    end
 
     -- BATTERY BAR
     lib_bar.drawBar({
