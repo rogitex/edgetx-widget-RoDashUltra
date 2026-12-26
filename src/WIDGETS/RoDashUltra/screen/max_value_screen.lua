@@ -1,5 +1,7 @@
 local MAX_VALUE_SCREEN = {}
 
+local NAME = "MAX. TELEMETRY VALUES"
+
 --- LIBRARY'S
 local constants = loadScript("/WIDGETS/RoDashUltra/constants.lua")()
 local lib_raster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")()
@@ -31,7 +33,7 @@ local function drawHeader(widget)
         raster = lib_raster.getPosition(1, 1),
         row_merge = 0.7,
         column_merge = 3,
-        value = "MAX. TELEMETRY VALUES",
+        value = NAME,
         text_color = colors.light,
         background_color = colors.mild
     })
@@ -215,5 +217,13 @@ function MAX_VALUE_SCREEN.create(par)
     })
 
 end
+
+---
+--- Returned the name of the screen
+---
+function MAX_VALUE_SCREEN.getName()
+    return NAME
+end
+
 
 return MAX_VALUE_SCREEN

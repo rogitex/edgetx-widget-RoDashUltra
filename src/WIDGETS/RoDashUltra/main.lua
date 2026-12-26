@@ -194,11 +194,12 @@ local function refreshAll(widget)
 
     refreshValues(widget)               -- Telemetry
     resetAfterReconnect(widget)         -- Reset values if necessary
-    fly_screen.refresh(widget)          -- Component refresh of fly screen
-    max_value_screen.refresh(widget)    -- Component refresh of max value screen
-    signal_screen.refresh(widget)       -- Component refresh of active radio signal screen
 
-    button_controller.update(widget, widget.tlmButtonEnter) -- Button / screen controller
+    -- Refresh all screens
+    screen_controller.refresh(widget)
+
+    -- Button / screen controller (SW6)
+    button_controller.update(widget, widget.tlmButtonEnter)
 
 end
 
@@ -321,9 +322,17 @@ local function create(zone, options)
         colors = active_colors
     })
 
-    button_controller.init()
-    screen_controller.init(3)   -- 3 screens!
+    -- Initialize screen controller
+    screen_controller.init({
+        fly_screen,
+        signal_screen,
+        max_value_screen
+    })
 
+    -- Initialize button controller
+    button_controller.init()
+
+    -- SW6: Switch to next screen
     button_controller.setAction(function(widget)
         screen_controller.next()
     end)
@@ -359,18 +368,11 @@ end
 
 local function refresh(widget, event, touchState)
 
-    -- Refresh all, triggers, connection etc...
+    -- Refresh all telemetry and screens
     refreshAll(widget)
 
-    -- Screen refresh
-    local currentScreen = screen_controller.getCurrent()
-    if currentScreen == 1 then
-        fly_screen.draw(widget)
-    elseif currentScreen == 2 then
-        signal_screen.draw(widget)
-    elseif currentScreen == 3 then
-        max_value_screen.draw(widget)
-    end
+    -- Draw active screen
+    screen_controller.draw(widget)
 
 end
 ------------------------------------------------

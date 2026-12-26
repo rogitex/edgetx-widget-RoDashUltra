@@ -1,41 +1,105 @@
 
 local SCREEN = {}
 
+SCREEN.list = {}
 SCREEN.current = 1
-SCREEN.total = 1
 
 ---
 --- Initialize screen manager
+--- screens: Table containing screen references
 ---
-function SCREEN.init(totalScreens)
 
+function SCREEN.init(screens)
+
+    SCREEN.list = screens or {}
     SCREEN.current = 1
-    SCREEN.total = math.max(1, totalScreens or 1)
+
+end
+
+---
+--- Get active screen reference
+---
+
+function SCREEN.getActive()
+
+    return SCREEN.list[SCREEN.current]
+
+end
+
+---
+--- Get active screen name
+---
+
+function SCREEN.getCurrentName()
+
+    local activeScreen = SCREEN.getActive()
+
+    if activeScreen and activeScreen.getName then
+        return activeScreen.getName()
+    end
+
+    return nil
+
+end
+
+---
+--- Refresh all screens
+---
+
+function SCREEN.refresh(widget)
+
+    for _, screen in ipairs(SCREEN.list) do
+
+        if screen.refresh then
+            screen.refresh(widget)
+        end
+
+    end
+
+end
+
+---
+--- Draw active screen
+---
+
+function SCREEN.draw(widget)
+
+    local activeScreen = SCREEN.getActive()
+
+    if activeScreen and activeScreen.draw then
+        activeScreen.draw(widget)
+    end
 
 end
 
 ---
 --- Go to next screen
 ---
+
 function SCREEN.next()
 
-    SCREEN.current = SCREEN.current + 1
+    local total = #SCREEN.list
 
-    if SCREEN.current > SCREEN.total then
-        SCREEN.current = 1
-    end
+    if total == 0 then return end
+
+    SCREEN.current = SCREEN.current % total + 1
 
 end
 
 ---
 --- Go to previous screen
 ---
+
 function SCREEN.previous()
+
+    local total = #SCREEN.list
+
+    if total == 0 then return end
 
     SCREEN.current = SCREEN.current - 1
 
     if SCREEN.current < 1 then
-        SCREEN.current = SCREEN.total
+        SCREEN.current = total
     end
 
 end
@@ -43,37 +107,38 @@ end
 ---
 --- Select specific screen
 ---
+
 function SCREEN.set(screenNumber)
 
-    SCREEN.current = math.max(1, math.min(screenNumber, SCREEN.total))
+    local total = #SCREEN.list
+
+    if total == 0 then return end
+
+    SCREEN.current = math.max(
+            1,
+            math.min(screenNumber, total)
+    )
 
 end
 
 ---
---- Set total number of screens
+--- Get current screen index
 ---
-function SCREEN.setTotal(total)
 
-    SCREEN.total = math.max(1, total)
-
-    if SCREEN.current > SCREEN.total then
-        SCREEN.current = 1
-    end
-
-end
-
----
---- Get current screen
----
 function SCREEN.getCurrent()
+
     return SCREEN.current
+
 end
 
 ---
---- Get total screens
+--- Get total number of screens
 ---
+
 function SCREEN.getTotal()
-    return SCREEN.total
+
+    return #SCREEN.list
+
 end
 
 return SCREEN

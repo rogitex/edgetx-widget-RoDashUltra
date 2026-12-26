@@ -1,5 +1,7 @@
 local FLY_SCREEN = {}
 
+local NAME = "FLY"
+
 --- LIBRARY'S
 local lib_raster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")()
 local lib_textview = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")()
@@ -7,7 +9,6 @@ local lib_bar = loadScript("/WIDGETS/RoDashUltra/lib/lib_bar_component.lua")()
 local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
 
 local colors = {}
-
 
 ---
 --- Draw background
@@ -253,6 +254,13 @@ function FLY_SCREEN.create(par)
         rows = par.row_count
     })
 
+end
+
+---
+--- Returned the name of the screen
+---
+function FLY_SCREEN.getName()
+    return NAME
 end
 
 return FLY_SCREEN

@@ -1,5 +1,7 @@
 local SIGNAL_SCREEN = {}
 
+local NAME = "RADIO SIGNAL ANALYZER"
+
 --- LIBRARY'S
 local lib_raster = loadScript("/WIDGETS/RoDashUltra/lib/lib_simple_raster.lua")()
 local lib_textview = loadScript("/WIDGETS/RoDashUltra/lib/lib_textview_component.lua")()
@@ -30,7 +32,7 @@ local function drawHeader(widget)
         raster = lib_raster.getPosition(1, 1),
         row_merge = 0.7,
         column_merge = 3,
-        value = "RADIO SIGNAL ANALYZER",
+        value = NAME,
         text_color = colors.light,
         background_color = colors.mild
     })
@@ -271,6 +273,13 @@ function SIGNAL_SCREEN.create(par)
         rows = par.row_count
     })
 
+end
+
+---
+--- Returned the name of the screen
+---
+function SIGNAL_SCREEN.getName()
+    return NAME
 end
 
 return SIGNAL_SCREEN
