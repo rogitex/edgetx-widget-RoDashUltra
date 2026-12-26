@@ -213,7 +213,7 @@ end
 ---
 ---
 ---
-function FLY_SCREEN.reset()
+function FLY_SCREEN.reset(widget)
     lib_bar.reset()
 end
 

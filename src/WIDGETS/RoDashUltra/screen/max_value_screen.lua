@@ -175,7 +175,7 @@ end
 ---
 ---
 ---
-function MAX_VALUE_SCREEN.reset()
+function MAX_VALUE_SCREEN.reset(widget)
     -- nothing needed
 end
 

@@ -43,6 +43,21 @@ function SCREEN.getCurrentName()
 end
 
 ---
+--- Reset all registered screens
+---
+function SCREEN.reset(widget)
+
+    for _, screen in ipairs(SCREEN.list) do
+
+        if screen.reset then
+            screen.reset(widget)
+        end
+
+    end
+
+end
+
+---
 --- Refresh all screens
 ---
 

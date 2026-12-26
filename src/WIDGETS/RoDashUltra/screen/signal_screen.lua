@@ -232,7 +232,7 @@ end
 ---
 ---
 ---
-function SIGNAL_SCREEN.reset()
+function SIGNAL_SCREEN.reset(widget)
     -- nothing needed
 end
 

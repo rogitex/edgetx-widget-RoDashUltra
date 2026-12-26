@@ -151,16 +151,8 @@ local function resetAfterReconnect(widget)
         widget.maxEscTemp = 0
         widget.maxBecTemp = 0
 
-    --widget.maxValueWindowEnabled = 0
-
-        fly_screen.reset()
-        max_value_screen.reset()
-        signal_screen.reset()
+        screen_controller.reset(widget)
     end
-
-    --if widget.tlmRqly == 0 and widget.tlmRqlyLast ~= 0 then
-    --    widget.maxValueWindowEnabled = 1
-    --end
 
     -- store latest value
     widget.tlmRqlyLast = widget.tlmRqly
