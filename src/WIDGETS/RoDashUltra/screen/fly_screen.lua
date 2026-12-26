@@ -79,7 +79,7 @@ local function drawBody(widget)
     lib_textview.labelValueView({
         raster = lib_raster.getPosition(2, 1),
         label = "HEADSPEED RPM",
-        value = widget.tlmHeadSpeed,
+        value = lib_util.isArmed(widget.tlmArmed) and "ARMED" or widget.tlmHeadSpeed,
         row_merge = 2,
         column_merge = 3,
         text_color = colors.light,

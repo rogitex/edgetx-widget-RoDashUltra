@@ -74,6 +74,7 @@ local function readTelemetryIds(widget)
     widget.tlmRsnrMinId = widget.tlmRsnrMinId or (getFieldInfo("RSNR-") and getFieldInfo("RSNR-").id)
     widget.tlmPidId = widget.tlmPidId or (getFieldInfo("PID#") and getFieldInfo("PID#").id)
     widget.tlmRteId = widget.tlmRteId or (getFieldInfo("RTE#") and getFieldInfo("RTE#").id)
+    widget.tlmArmedId = widget.tlmArmedId or (getFieldInfo("ARM") and getFieldInfo("ARM").id)
 
 end
 
@@ -90,6 +91,7 @@ local function refreshValues(widget)
     widget.tlmButtonEnter = widget.tlmButtonEnterId and getValue(widget.tlmButtonEnterId)
     widget.tlmPid = widget.tlmPidId and getValue(widget.tlmPidId)
     widget.tlmRte = widget.tlmRteId and getValue(widget.tlmRteId)
+    widget.tlmArmed = widget.tlmArmedId and getValue(widget.tlmArmedId)
     widget.tlmRqly = widget.tlmRqlyId and getValue(widget.tlmRqlyId)
     widget.tlmRqlyMax = widget.tlmRqlyMaxId and getValue(widget.tlmRqlyMaxId)
     widget.tlmRqlyMin = widget.tlmRqlyMinId and getValue(widget.tlmRqlyMinId)
@@ -226,6 +228,7 @@ local function create(zone, options)
 
         tlmPid = nil,
         tlmRte = nil,
+        tlmArmed = nil,
         tlmRqly = nil,
         tlmRqlyMax = nil,
         tlmRqlyMin = nil,
@@ -272,6 +275,7 @@ local function create(zone, options)
         tlm2RssMaxId = nil,
         tlmPidId = nil,
         tlmRteId = nil,
+        tlmArmedId = nil,
         tlmTimerId = nil,
         tlmTxVoltageId = nil,
         tlmButtonEnterId = nil,

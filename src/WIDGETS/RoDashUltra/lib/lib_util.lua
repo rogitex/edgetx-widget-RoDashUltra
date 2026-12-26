@@ -206,4 +206,21 @@ function UTILS.getMaxValue(maxValue, currentValue)
     return currentValue > maxValue and currentValue or maxValue
 end
 
+---
+--- Checks whether the given arm status indicates that the model is armed.
+--- Even values indicate an armed state; odd values indicate a disarmed state.
+--- Returns false if the arm status is nil.
+---
+--- @param arm_status number The current arm status of the model.
+--- @return boolean True if armed, false if disarmed or nil.
+---
+function UTILS.isArmed(arm_status)
+    if arm_status == nil then
+        return false
+    end
+
+    return arm_status % 2 == 0
+end
+
+
 return UTILS
