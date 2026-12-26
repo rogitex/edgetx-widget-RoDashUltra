@@ -1,7 +1,7 @@
 local CONSTANTS = {}
 
 --- GENERAL
-CONSTANTS.VERSION = "0.5.3"
+CONSTANTS.VERSION = "0.6.0"
 CONSTANTS.WIDGET_NAME = "RoDashUltra"
 
 --- CAPACITY SELECTIONS
@@ -14,8 +14,10 @@ CONSTANTS.ALARM_CAP_PERCENTAGES = {
     25, 30, 35, 40, 45, 50, 55, 60
 }
 
---- DASHBOARD COLORS SELECTIONS
+--- COLOR SELECTOR
+CONSTANTS.COLOR_NAMES = {}
 
+--- DASHBOARD COLORS SELECTIONS
 CONSTANTS.DASHBOARD_COLORS = {
     {
         name = "Soft Black",
@@ -102,5 +104,9 @@ CONSTANTS.DASHBOARD_COLORS = {
         light = lcd.RGB(255, 244, 199),
     }
 }
+
+for i, dashboard_colors in ipairs(CONSTANTS.DASHBOARD_COLORS) do
+    CONSTANTS.COLOR_NAMES[i] = dashboard_colors.name
+end
 
 return CONSTANTS

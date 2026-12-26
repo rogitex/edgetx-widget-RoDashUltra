@@ -16,17 +16,11 @@ local lib_util = loadScript("/WIDGETS/RoDashUltra/lib/lib_util.lua")()
 local fly_screen = loadScript("/WIDGETS/RoDashUltra/screen/fly_screen.lua")()
 local signal_screen = loadScript("/WIDGETS/RoDashUltra/screen/signal_screen.lua")()
 local max_value_screen = loadScript("/WIDGETS/RoDashUltra/screen/max_value_screen.lua")()
+local settings_screen = loadScript("/WIDGETS/RoDashUltra/screen/settings_screen.lua")()
 
 --- CONTROLS
 local button_controller = loadScript("/WIDGETS/RoDashUltra/control/button.lua")()
 local screen_controller = loadScript("/WIDGETS/RoDashUltra/control/screen.lua")()
-
---- COLOR SELECTOR
-local COLOR_NAMES = {}
-
-for i, dashboard_colors in ipairs(constants.DASHBOARD_COLORS) do
-    COLOR_NAMES[i] = dashboard_colors.name
-end
 
 --- OPTIONS
 local options = {
@@ -40,7 +34,7 @@ local options = {
     { "TlmBecTemp" , SOURCE, DEFAULT_SOURCE },
     { "BattCapacity", CHOICE, 1, constants.BATTERY_CAPACITIES },
     { "CapacityAlarmPercentage", CHOICE, 4, constants.ALARM_CAP_PERCENTAGES},
-    { "DashboardColors", CHOICE, 1, COLOR_NAMES}
+    { "DashboardColors", CHOICE, 1, constants.COLOR_NAMES}
 }
 
 local active_colors = {
@@ -314,11 +308,20 @@ local function create(zone, options)
         colors = active_colors
     })
 
+    settings_screen.create({
+        screen_width = zone.w,
+        screen_height = zone.h,
+        column_count = 5,
+        row_count = 5,
+        colors = active_colors
+    })
+
     -- Initialize screen controller
     screen_controller.init({
         fly_screen,
         signal_screen,
-        max_value_screen
+        max_value_screen,
+        settings_screen
     })
 
     -- Initialize button controller
